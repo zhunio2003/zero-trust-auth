@@ -5,18 +5,38 @@
 <img src="docs/brand/logo-zero.jpeg" alt="logo zerotrust" width="900">
 <br/><br/>
 
-<img src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white" alt="Java"/>
-<img src="https://img.shields.io/badge/Spring%20Boot-4.0.4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
-<img src="https://img.shields.io/badge/Spring%20Security-JWT%20RS256-6DB33F?logo=springsecurity&logoColor=white" alt="Spring Security"/>
-<img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-<img src="https://img.shields.io/badge/Redis-8-DC382D?logo=redis&logoColor=white" alt="Redis"/>
+<img src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white&style=flat-square" alt="Java"/>
+<img src="https://img.shields.io/badge/Spring%20Boot-4.0.4-6DB33F?logo=springboot&logoColor=white&style=flat-square" alt="Spring Boot"/>
+<img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F?logo=spring&logoColor=white&style=flat-square" alt="Spring Cloud"/>
+<img src="https://img.shields.io/badge/Spring%20Security-planned-6DB33F?logo=springsecurity&logoColor=white&style=flat-square" alt="Spring Security"/>
+<img src="https://img.shields.io/badge/Gradle-9.4.1-02303A?logo=gradle&logoColor=white&style=flat-square" alt="Gradle"/>
+<img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white&style=flat-square" alt="Python"/>
+<img src="https://img.shields.io/badge/FastAPI-latest-009688?logo=fastapi&logoColor=white&style=flat-square" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/scikit--learn-planned-F7931E?logo=scikitlearn&logoColor=white&style=flat-square" alt="scikit-learn"/>
 <br/>
-
-<img src="https://img.shields.io/badge/TOTP-RFC%206238-2C3E50" alt="TOTP"/>
-<img src="https://img.shields.io/badge/WebAuthn-Passkeys-4285F4?logo=webauthn&logoColor=white" alt="WebAuthn"/>
-<img src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" alt="Astro"/>
-<img src="https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose"/>
-<img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions"/>
+<img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white&style=flat-square" alt="PostgreSQL"/>
+<img src="https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white&style=flat-square" alt="MongoDB"/>
+<img src="https://img.shields.io/badge/Redis-8-DC382D?logo=redis&logoColor=white&style=flat-square" alt="Redis"/>
+<img src="https://img.shields.io/badge/Apache%20Kafka-3.9.0%20KRaft-231F20?logo=apachekafka&logoColor=white&style=flat-square" alt="Apache Kafka"/>
+<img src="https://img.shields.io/badge/Prometheus-latest-E6522C?logo=prometheus&logoColor=white&style=flat-square" alt="Prometheus"/>
+<img src="https://img.shields.io/badge/Grafana-latest-F46800?logo=grafana&logoColor=white&style=flat-square" alt="Grafana"/>
+<img src="https://img.shields.io/badge/OpenTelemetry-planned-7B61FF?logo=opentelemetry&logoColor=white&style=flat-square" alt="OpenTelemetry"/>
+<br/>
+<img src="https://img.shields.io/badge/Docker%20Compose-latest-2496ED?logo=docker&logoColor=white&style=flat-square" alt="Docker Compose"/>
+<img src="https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white&style=flat-square" alt="GitHub Actions"/>
+<img src="https://img.shields.io/badge/Nginx-planned-009639?logo=nginx&logoColor=white&style=flat-square" alt="Nginx"/>
+<img src="https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?logo=swagger&logoColor=black&style=flat-square" alt="Swagger"/>
+<img src="https://img.shields.io/badge/Checkstyle-Google%20Style-FF6F00?style=flat-square" alt="Checkstyle"/>
+<img src="https://img.shields.io/badge/Flake8-Python%20Linter-3776AB?style=flat-square" alt="Flake8"/>
+<img src="https://img.shields.io/badge/JUnit-5-25A162?logo=junit5&logoColor=white&style=flat-square" alt="JUnit"/>
+<img src="https://img.shields.io/badge/Pytest-latest-0A9EDC?logo=pytest&logoColor=white&style=flat-square" alt="Pytest"/>
+<img src="https://img.shields.io/badge/Mockito-latest-78A641?style=flat-square" alt="Mockito"/>
+<br/>
+<img src="https://img.shields.io/badge/JWT-RS256-000000?logo=jsonwebtokens&logoColor=white&style=flat-square" alt="JWT RS256"/>
+<img src="https://img.shields.io/badge/TOTP-RFC%206238-2C3E50?style=flat-square" alt="TOTP"/>
+<img src="https://img.shields.io/badge/WebAuthn-Passkeys-4285F4?logo=webauthn&logoColor=white&style=flat-square" alt="WebAuthn"/>
+<img src="https://img.shields.io/badge/ABAC-Authorization-8E44AD?style=flat-square" alt="ABAC"/>
+<img src="https://img.shields.io/badge/STRIDE-Threat%20Model-C0392B?style=flat-square" alt="STRIDE"/>
 <br/><br/>
 </div>
 > Enterprise-grade authentication & authorization platform built from scratch with microservices architecture. Implements real Zero Trust: every request is verified continuously based on identity, context, and behavior.
