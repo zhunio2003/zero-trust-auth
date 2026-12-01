@@ -54,4 +54,4 @@ Para Sprint 2 esto aplica directamente a las tecnologías que se van a usar por 
 ## Referencias
 
 - [Sprint Review Sprint 1](SPRINT_REVIEW_SPRINT1.md)
-- [Sprint Planning Sprint 1](../product/SPRINT_PLANNING_SPRINT1.md)
+- [Sprint Planning Sprint 1](SPRINT_PLANNING_SPRINT1.md)
