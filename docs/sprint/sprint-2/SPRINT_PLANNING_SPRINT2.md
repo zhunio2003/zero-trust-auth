@@ -275,10 +275,10 @@ Al finalizar el sprint, el incremento debe cumplir:
 ## Referencias
 
 - [Scrum Guide — Sprint Planning](https://scrumguides.org/scrum-guide.html#sprint-planning)
-- [Product Backlog — ZeroTrust Auth Platform](../project/PRODUCT_BACKLOG_ZEROTRUST.md)
-- [Definition of Done — ZeroTrust Auth Platform](../project/DEFINITION_OF_DONE_ZEROTRUST.md)
-- [Sprint Review Sprint 1](../product/SPRINT_REVIEW_SPRINT1.md)
-- [Sprint Retrospective Sprint 1](../product/SPRINT_RETROSPECTIVE_SPRINT1.md)
+- [Product Backlog — ZeroTrust Auth Platform](../../product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md)
+- [Definition of Done — ZeroTrust Auth Platform](../../product/DEFINITION_OF_DONE_ZEROTRUST.md)
+- [Sprint Review Sprint 1](../sprint-1/SPRINT_REVIEW_SPRINT1.md)
+- [Sprint Retrospective Sprint 1](../sprint-1/SPRINT_RETROSPECTIVE_SPRINT1.md)
 - [JWT Security Best Practices — IETF RFC 8725](https://datatracker.ietf.org/doc/html/rfc8725)
 - [WebAuthn Specification — W3C](https://www.w3.org/TR/webauthn-3/)
 - [TOTP Algorithm — IETF RFC 6238](https://datatracker.ietf.org/doc/html/rfc6238)
