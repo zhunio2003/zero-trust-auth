@@ -206,6 +206,6 @@ Al finalizar el sprint, el incremento debe cumplir:
 ## Referencias
 
 - [Scrum Guide — Sprint Planning](https://scrumguides.org/scrum-guide.html#sprint-planning)
-- [Product Backlog — ZeroTrust Auth Platform](../project/PRODUCT_BACKLOG_ZEROTRUST.md)
-- [Definition of Done — ZeroTrust Auth Platform](../project/DEFINITION_OF_DONE_ZEROTRUST.md)
-- [Deployment Diagram — ZeroTrust Auth Platform](../architecture/DEPLOYMENT_DIAGRAM.md)
+- [Product Backlog — ZeroTrust Auth Platform](../../product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md)
+- [Definition of Done — ZeroTrust Auth Platform](../../product/DEFINITION_OF_DONE_ZEROTRUST.md)
+- [Deployment Diagram — ZeroTrust Auth Platform](../../architecture/DETAIL_DEPLOYMENT_DIAGRAM.md)
