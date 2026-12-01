@@ -197,7 +197,7 @@ curl -v http://localhost:8080/ruta-inexistente
 
 ## Referencias
 
-- [Product Backlog — ZeroTrust Auth Platform](../product/PRODUCT_BACKLOG_ZEROTRUST.md)
-- [Sprint Planning Sprint 1](../product/SPRINT_PLANNING_SPRINT1.md)
-- [Definition of Done](../product/DEFINITION_OF_DONE_ZEROTRUST.md)
+- [Product Backlog — ZeroTrust Auth Platform](../../product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md)
+- [Sprint Planning Sprint 1](SPRINT_PLANNING_SPRINT1.md)
+- [Definition of Done](../../product/DEFINITION_OF_DONE_ZEROTRUST.md)
 - [Repositorio GitHub](https://github.com/zhunio2003/zero-trust-auth)
