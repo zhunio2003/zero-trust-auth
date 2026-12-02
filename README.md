@@ -184,8 +184,8 @@ Each microservice owns its own database (database-per-service principle). No ser
 
 3. Generate RSA keys for JWT signing
 ```bash
-   chmod +x scripts/generate-keys.sh
-   ./scripts/generate-keys.sh
+   chmod +x scripts/crypto/generate-keys.sh
+   ./scripts/crypto/generate-keys.sh
 ```
 
 4. Start all services
