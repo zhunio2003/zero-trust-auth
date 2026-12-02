@@ -202,7 +202,8 @@ Each microservice owns its own database (database-per-service principle). No ser
 |---------|-----|
 | API Gateway | http://localhost:8080 |
 | Admin Dashboard | http://localhost:80 |
-| Grafana | http://localhost:3000 |
+
+> Grafana runs on the internal `monitoring` network and is not published on the host (see `docs/architecture/DETAIL_DEPLOYMENT_DIAGRAM.md`).
 
 ---
  
