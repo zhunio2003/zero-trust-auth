@@ -225,7 +225,7 @@ refactor(auth): extract MFA session logic into MfaSessionService
 
 ## 7. Testing Requirements
 
-Every story must have tests before it can be considered done (see `docs/DEFINITION_OF_DONE_ZEROTRUST.md`).
+Every story must have tests before it can be considered done (see `docs/product/DEFINITION_OF_DONE_ZEROTRUST.md`).
 
 ### Java — Unit Tests
 
@@ -305,5 +305,5 @@ Before opening an issue:
 - [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 - [PEP 8 — Python Style Guide](https://peps.python.org/pep-0008/)
-- [Definition of Done — ZeroTrust Auth Platform](docs/DEFINITION_OF_DONE_ZEROTRUST.md)
-- [Threat Model STRIDE — ZeroTrust Auth Platform](docs/THREAT-MODEL_STRIDE.md)
+- [Definition of Done — ZeroTrust Auth Platform](docs/product/DEFINITION_OF_DONE_ZEROTRUST.md)
+- [Threat Model STRIDE — ZeroTrust Auth Platform](docs/security/THREAT-MODEL_STRIDE_ZEROTRUST.md)
