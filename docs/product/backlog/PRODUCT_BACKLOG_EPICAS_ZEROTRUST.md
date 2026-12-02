@@ -14,12 +14,12 @@ Este documento define las **épicas** del Product Backlog del sistema ZeroTrust 
 
 **Documentos de referencia:**
 
-- `docs/zerotrust-auth-platform.md` — Product Vision Board con 3 perfiles de usuario (Tech Lead, Backend Developer, System Administrator).
-- `docs/DETAILED_ARCHITECTURE.md` — Arquitectura detallada con 4 microservicios y principios arquitectónicos.
-- `docs/COMPONENT_DIAGRAM.md` — Diagrama de componentes por servicio.
-- `docs/DEPLOYMENT_DIAGRAM.md` — Diagrama de despliegue con redes Docker segmentadas.
-- `docs/THREAT-MODEL_STRIDE.md` — Modelo de amenazas STRIDE con 9 amenazas identificadas.
-- `docs/TECHNOLOGY_STACK_ZEROTRUST.md` — Decisiones tecnológicas del proyecto.
+- `docs/product/PRODUCT_VISION_ZEROTRUST.md` — Product Vision Board con 3 perfiles de usuario (Tech Lead, Backend Developer, System Administrator).
+- `docs/architecture/DETAILED_ARCHITECTURE.md` — Arquitectura detallada con 4 microservicios y principios arquitectónicos.
+- `docs/architecture/DETAIL_COMPONENT_DIAGRAM.md` — Diagrama de componentes por servicio.
+- `docs/architecture/DETAIL_DEPLOYMENT_DIAGRAM.md` — Diagrama de despliegue con redes Docker segmentadas.
+- `docs/security/THREAT-MODEL_STRIDE_ZEROTRUST.md` — Modelo de amenazas STRIDE con 9 amenazas identificadas.
+- `docs/stack/TECHNOLOGY_STACK_ZEROTRUST.md` — Decisiones tecnológicas del proyecto.
 
 ---
 
