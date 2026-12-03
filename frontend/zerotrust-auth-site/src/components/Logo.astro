@@ -1,0 +1,74 @@
+---
+/*
+ * ============================================================
+ *  LOGO (versión DEMO, dibujado en SVG)
+ * ============================================================
+ *  Escudo + cerradura, con el degradado cyan → verde del logo
+ *  original (docs/brand). Cuando tengas el logo final, cambias
+ *  SOLO este archivo.
+ *
+ *  Astro: lo que va entre los "---" de arriba es JavaScript/TypeScript
+ *  que corre en el SERVIDOR al construir la página (no en el navegador).
+ *  Aquí definimos las props.
+ * ============================================================
+ */
+
+interface Props {
+  size?: number;
+  /** Mostrar el texto "ZeroTrust" al lado */
+  withWordmark?: boolean;
+}
+
+// Astro.props = las props que recibe el componente
+const { size = 28, withWordmark = true } = Astro.props;
+
+// Un id único para el degradado (si hay dos logos en la página, no chocan)
+const gradientId = `logo-grad-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <defs>
+      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="var(--zt-cyan)"></stop>
+        <stop offset="100%" stop-color="var(--zt-green)"></stop>
+      </linearGradient>
+    </defs>
+    <!-- Escudo -->
+    <path
+      d="M16 2.5 27 6.5v8.2c0 7-4.6 12.4-11 14.8C9.6 27.1 5 21.7 5 14.7V6.5Z"
+      fill="none"
+      stroke={`url(#${gradientId})`}
+      stroke-width="2"
+      stroke-linejoin="round"></path>
+    <!-- Cerradura -->
+    <rect x="11.5" y="14" width="9" height="7.5" rx="1.6" fill="none" stroke={`url(#${gradientId})`} stroke-width="1.8"
+    ></rect>
+    <path d="M13.5 14v-2.2a2.5 2.5 0 0 1 5 0V14" fill="none" stroke={`url(#${gradientId})`} stroke-width="1.8"></path>
+    <circle cx="16" cy="17.6" r="1.1" fill="var(--zt-green)"></circle>
+  </svg>
+  {withWordmark && <span class="wordmark">Zero<strong>Trust</strong></span>}
+</span>
+
+<style>
+  /*
+   * En Astro, <style> dentro de un componente es AUTOMÁTICAMENTE local
+   * (como los CSS Modules de MultIAZ): .logo aquí no choca con otro .logo.
+   */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--zt-space-2);
+  }
+
+  .wordmark {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--zt-text);
+  }
+
+  .wordmark strong {
+    font-weight: 700;
+  }
+</style>
