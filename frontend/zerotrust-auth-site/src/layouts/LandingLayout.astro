@@ -1,0 +1,58 @@
+---
+/*
+ * ============================================================
+ *  LANDING LAYOUT — el "esqueleto" HTML de la portada
+ * ============================================================
+ *  Un LAYOUT en Astro es un componente que envuelve páginas:
+ *  pone <html>, <head> (título, fuentes, SEO) y <body>.
+ *  La página pone su contenido donde está <slot />.
+ *  (<slot /> en Astro = children en React.)
+ * ============================================================
+ */
+
+// Importar un .css en el frontmatter lo agrega a la página (Astro lo empaqueta)
+import '../styles/global.css';
+import { ROUTES, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {/*
+      SEO bilingüe: le dice a Google "esta página existe también en el otro idioma".
+      hreflang = el idioma de cada versión.
+    */}
+    <link rel="alternate" hreflang="en" href={ROUTES.en.home} />
+    <link rel="alternate" hreflang="es" href={ROUTES.es.home} />
+
+    {/*
+      Fuentes de Google: Inter (texto) y JetBrains Mono (código).
+      preconnect = abre la conexión con Google ANTES de pedir la fuente: carga más rápido.
+      display=swap = mientras llega la fuente, muestra una del sistema (nunca texto invisible).
+    */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
