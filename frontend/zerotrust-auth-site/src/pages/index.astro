@@ -1,0 +1,19 @@
+---
+/*
+ * PORTADA EN INGLÉS → URL "/"
+ * En Astro, cada archivo de src/pages/ es una página: la ruta del archivo
+ * ES la URL. src/pages/es/index.astro → "/es/".
+ * Las dos páginas son iguales; solo cambia el idioma que le pasamos a los componentes.
+ */
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { useTranslations } from '../i18n/ui';
+
+const lang = 'en';
+const t = useTranslations(lang);
+---
+
+<LandingLayout lang={lang} title={t('meta.title')} description={t('meta.description')}>
+  <main>
+    {/* Aquí irán el header y el hero en los próximos commits */}
+  </main>
+</LandingLayout>
