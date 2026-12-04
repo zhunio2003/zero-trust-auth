@@ -1,0 +1,14 @@
+---
+/* PORTADA EN ESPAÑOL → URL "/es/" (igual que index.astro, con lang = 'es') */
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const lang = 'es';
+const t = useTranslations(lang);
+---
+
+<LandingLayout lang={lang} title={t('meta.title')} description={t('meta.description')}>
+  <main>
+    {/* Aquí irán el header y el hero en los próximos commits */}
+  </main>
+</LandingLayout>
