@@ -34,16 +34,6 @@ export default defineConfig({
 
             social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/zhunio2003/zero-trust-auth' }],
 
-            /*
-             * Reemplazamos componentes de Starlight por los nuestros:
-             *  - ThemeProvider: fuerza SIEMPRE el modo oscuro.
-             *  - ThemeSelect: vacío → desaparece el botón claro/oscuro.
-             */
-            components: {
-                ThemeProvider: './src/components/starlight/ThemeProvider.astro',
-                ThemeSelect: './src/components/starlight/ThemeSelect.astro',
-            },
-
             // Fuentes (las mismas de la portada)
             head: [
                 { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
