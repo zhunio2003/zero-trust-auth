@@ -60,27 +60,7 @@ export default defineConfig({
                 {
                     label: 'Introduction',
                     translations: { es: 'Introducción' },
-                    items: ['docs', 'docs/getting-started'],
-                },
-                {
-                    label: 'Guides',
-                    translations: { es: 'Guías' },
-                    items: ['docs/guides/authentication', 'docs/guides/passkeys', 'docs/guides/tokens'],
-                },
-                {
-                    label: 'Reference',
-                    translations: { es: 'Referencia' },
-                    items: ['docs/reference/api'],
-                },
-                {
-                    label: 'Security',
-                    translations: { es: 'Seguridad' },
-                    items: ['docs/security/overview', 'docs/security/threat-model'],
-                },
-                {
-                    label: 'Project',
-                    translations: { es: 'Proyecto' },
-                    items: ['docs/project/architecture', 'docs/project/roadmap'],
+                    items: ['docs'],
                 },
             ],
         }),
