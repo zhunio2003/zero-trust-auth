@@ -34,9 +34,6 @@ export default defineConfig({
 
             social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/zhunio2003/zero-trust-auth' }],
 
-            // Nuestro CSS: colores de marca y fondo oscuro sobre el tema de Starlight
-            customCss: ['./src/styles/starlight.css'],
-
             /*
              * Reemplazamos componentes de Starlight por los nuestros:
              *  - ThemeProvider: fuerza SIEMPRE el modo oscuro.
