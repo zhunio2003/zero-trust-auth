@@ -1,0 +1,42 @@
+---
+title: Flujo principal de un request — decisión de acceso Zero Trust
+---
+sequenceDiagram
+    autonumber
+    actor C as Cliente
+    participant GW as API Gateway
+    participant AN as auth-service
+    participant AZ as authz-service
+    participant PE as ml-policy-engine
+    participant K as Kafka
+    participant AL as audit-log-service
+
+    rect rgb(219, 234, 254)
+    Note over C,AN: Identidad — ¿quién sos?
+    C->>GW: /api/auth/** (login + MFA)
+    GW->>AN: rutea
+    AN-->>C: accessToken (JWT RS256 con role, department) + refreshToken
+    AN--)K: evento de autenticación (IP, user-agent, resultado)
+    end
+
+    rect rgb(254, 243, 199)
+    Note over C,PE: Autorización — ¿podés hacer esto?
+    C->>GW: /api/authz/** · Bearer JWT
+    GW->>AZ: rutea
+    AZ->>AZ: Valida JWT y extrae atributos (sin leer la BD de auth)
+    AZ->>AZ: Carga políticas ABAC (postgres-authz)
+    AZ->>PE: REST: atributos + contexto del request
+    PE->>PE: Anomaly Detection → score de confianza
+    PE->>PE: Policy Engine evalúa ABAC + score (deny by default)
+    PE-->>AZ: permitir / denegar
+    AZ-->>C: 200 acceso permitido · 403 denegado
+    AZ--)K: access_granted / access_denied
+    PE--)K: evaluación con score
+    end
+
+    rect rgb(241, 245, 249)
+    Note over K,AL: Auditoría asíncrona — no bloquea la respuesta
+    K--)AL: consume todos los eventos
+    AL->>AL: hash_n = hash(contenido_n + hash_n-1) → mongodb-auditlog
+    K--)PE: consume eventos para reentrenar el modelo
+    end

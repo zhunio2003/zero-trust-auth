@@ -25,19 +25,63 @@
 
 ## Flujo principal de un request
 
-```
-Cliente → API Gateway → Authentication Service → Authorization Service → Policy Engine (Python/FastAPI) → Recurso
-                              ↓                          ↓                        ↓
-                           [Kafka] ←←←←←←←←←←←←←←←← [Kafka] ←←←←←←←←←←←←← [Kafka]
-                              ↓                          ↓                        ↓
-                        Audit Log Service          Audit Log Service        ML (actualización modelo)
+![Flujo principal de un request](../images/SEQUENCE_MAIN_REQUEST_FLOW.svg)
+
+<details>
+<summary>Fuente Mermaid</summary>
+
+```mermaid
+---
+title: Flujo principal de un request — decisión de acceso Zero Trust
+---
+sequenceDiagram
+    autonumber
+    actor C as Cliente
+    participant GW as API Gateway
+    participant AN as auth-service
+    participant AZ as authz-service
+    participant PE as ml-policy-engine
+    participant K as Kafka
+    participant AL as audit-log-service
+
+    rect rgb(219, 234, 254)
+    Note over C,AN: Identidad — ¿quién sos?
+    C->>GW: /api/auth/** (login + MFA)
+    GW->>AN: rutea
+    AN-->>C: accessToken (JWT RS256 con role, department) + refreshToken
+    AN--)K: evento de autenticación (IP, user-agent, resultado)
+    end
+
+    rect rgb(254, 243, 199)
+    Note over C,PE: Autorización — ¿podés hacer esto?
+    C->>GW: /api/authz/** · Bearer JWT
+    GW->>AZ: rutea
+    AZ->>AZ: Valida JWT y extrae atributos (sin leer la BD de auth)
+    AZ->>AZ: Carga políticas ABAC (postgres-authz)
+    AZ->>PE: REST: atributos + contexto del request
+    PE->>PE: Anomaly Detection → score de confianza
+    PE->>PE: Policy Engine evalúa ABAC + score (deny by default)
+    PE-->>AZ: permitir / denegar
+    AZ-->>C: 200 acceso permitido · 403 denegado
+    AZ--)K: access_granted / access_denied
+    PE--)K: evaluación con score
+    end
+
+    rect rgb(241, 245, 249)
+    Note over K,AL: Auditoría asíncrona — no bloquea la respuesta
+    K--)AL: consume todos los eventos
+    AL->>AL: hash_n = hash(contenido_n + hash_n-1) → mongodb-auditlog
+    K--)PE: consume eventos para reentrenar el modelo
+    end
 ```
 
-1. El request llega al **API Gateway**, que rutea al servicio correspondiente.
-2. El **Authentication Service** valida el JWT — verifica firma RS256 en memoria y consulta blacklist en Redis.
-3. El **Authorization Service** extrae atributos del JWT y consulta las políticas ABAC en su PostgreSQL.
+</details>
+
+1. El request llega al **API Gateway**, que rutea por prefijo: `/api/auth/**` → Authentication, `/api/authz/**` → Authorization, `/api/audit/**` → Audit Log.
+2. El **Authentication Service** autentica (password + MFA) y emite un JWT RS256 con los atributos del usuario (`role`, `department`). En cada request protegido valida firma y consulta la blacklist en Redis.
+3. El **Authorization Service** extrae los atributos del JWT —sin consultar la base de datos de otro servicio— y carga las políticas ABAC de su PostgreSQL.
 4. El Authorization Service llama sincrónicamente al **Policy Engine** (Python/FastAPI), que evalúa las políticas ABAC consumiendo el score de anomalías del módulo ML en el mismo proceso.
-5. Se permite o deniega el acceso al recurso.
+5. Se permite o deniega el acceso al recurso (denegación por defecto).
 6. Cada servicio emite eventos a **Kafka** de forma asíncrona — el **Audit Log Service** los consume y persiste con hash chaining.
 
 ---
@@ -244,8 +288,10 @@ Este servicio contiene dos responsabilidades en el mismo proceso Python/FastAPI 
 | Origen | Destino | Tipo | Protocolo | Propósito |
 |---|---|---|---|---|
 | Cliente | API Gateway | Sincrónico | HTTP/REST | Entrada al sistema |
-| API Gateway | Authentication Service | Sincrónico | HTTP/REST | Ruteo de requests |
-| Authentication Service | Authorization Service | Sincrónico | HTTP/REST | Validación de identidad antes de evaluar permisos || Authorization Service | ML/Policy Engine (FastAPI) | Sincrónico | HTTP/REST | Evaluación ABAC + score ML en tiempo real |
+| API Gateway | Authentication Service | Sincrónico | HTTP/REST | Ruteo de `/api/auth/**` |
+| API Gateway | Authorization Service | Sincrónico | HTTP/REST | Ruteo de `/api/authz/**` |
+| API Gateway | Audit Log Service | Sincrónico | HTTP/REST | Ruteo de `/api/audit/**` (consulta de logs) |
+| Authorization Service | ML/Policy Engine (FastAPI) | Sincrónico | HTTP/REST | Evaluación ABAC + score ML en tiempo real |
 | Authentication Service | Kafka | Asíncrono | Kafka Producer | Publicación de eventos de autenticación |
 | Authorization Service | Kafka | Asíncrono | Kafka Producer | Publicación de decisiones de acceso |
 | ML/Policy Engine | Kafka | Asíncrono | Kafka Producer/Consumer | Consumo de eventos para entrenamiento + publicación de evaluaciones |
