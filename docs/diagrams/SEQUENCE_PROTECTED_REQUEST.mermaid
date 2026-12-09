@@ -1,0 +1,35 @@
+---
+title: Request protegido — validación del Access Token (Zero Trust por request)
+---
+sequenceDiagram
+    autonumber
+    actor C as Cliente
+    participant GW as API Gateway
+    participant F as JwtAuthenticationFilter
+    participant V as JwtValidator
+    participant R as Redis
+    participant H as Endpoint protegido
+
+    C->>GW: GET /api/... · Authorization: Bearer <JWT>
+    GW->>F: reenvía el request
+    alt sin header Authorization / no es Bearer
+        F->>H: sigue la cadena sin autenticación
+        H-->>C: 401 si el endpoint no es público
+    else trae Bearer token
+        F->>V: validateToken(jwt)
+        V->>V: Firma RS256 con la clave pública (único alg aceptado)<br/>exp vigente + claims obligatorios: sub, iat, role, department, jti
+        alt firma inválida, expirado o falta un claim
+            F-->>C: 401 Invalid token
+        else firma OK
+            F->>R: EXISTS blacklist:<jti>
+            alt Redis caído
+                F-->>C: 503 Service unavailable (fail closed)
+            else jti revocado
+                F-->>C: 401 Invalid token
+            else jti vigente
+                F->>F: SecurityContext ← sub + ROLE_<role>
+                F->>H: request autenticado
+                H-->>C: 200
+            end
+        end
+    end
