@@ -1,0 +1,42 @@
+---
+title: Renovación con rotación de Refresh Tokens y revocación
+---
+sequenceDiagram
+    autonumber
+    actor C as Cliente legítimo
+    actor A as Atacante
+    participant AS as auth-service<br/>(RefreshTokenService / TokenBlacklistService)
+    participant R as Redis
+
+    Note over C,R: Estado inicial: refresh:RT1 = userId:F1 (familia F1)
+
+    rect rgb(220, 252, 231)
+    Note over C,R: Renovación normal (rotación)
+    C->>AS: refresh(RT1)
+    AS->>R: GET refresh:RT1 → userId:F1
+    AS->>R: EXISTS family:revoked:F1 → no
+    AS->>R: SETNX refresh:used:RT1 → OK (primer uso)
+    AS->>R: SET refresh:RT2 = userId:F1 (TTL 7 días)
+    AS-->>C: nuevo accessToken + RT2
+    end
+
+    rect rgb(254, 226, 226)
+    Note over A,R: Reuso detectado — RT1 fue robado
+    A->>AS: refresh(RT1)
+    AS->>R: GET refresh:RT1 → userId:F1
+    AS->>R: SETNX refresh:used:RT1 → falla (ya usado)
+    AS->>R: SET family:revoked:F1 (TTL 7 días)
+    AS-->>A: 401 TokenReuseException
+    C->>AS: refresh(RT2)
+    AS->>R: EXISTS family:revoked:F1 → sí
+    AS-->>C: 401 → debe volver a hacer login + MFA
+    end
+
+    rect rgb(241, 245, 249)
+    Note over C,R: Revocación del Access Token (logout)
+    C->>AS: logout(accessToken)
+    AS->>R: SET blacklist:<jti> (TTL = exp − ahora)
+    Note right of R: El JwtAuthenticationFilter rechaza ese jti<br/>hasta que el token expire solo
+    end
+
+    Note over C,R: Lógica implementada en servicios — los endpoints /refresh y /logout aún no están expuestos en AuthController
