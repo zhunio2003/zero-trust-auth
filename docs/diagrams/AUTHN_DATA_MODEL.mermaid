@@ -1,0 +1,35 @@
+---
+title: Modelo de datos — Authentication Service (postgres-authn)
+---
+erDiagram
+    USERS ||--o| TOTP_CREDENTIALS : "configura (0..1)"
+    USERS ||--o{ WEBAUTHN_CREDENTIALS : "registra (0..N dispositivos)"
+
+    USERS {
+        uuid id PK "gen_random_uuid()"
+        varchar email UK "255, login"
+        varchar password_hash "BCrypt"
+        varchar role "50, claim del JWT"
+        varchar department "100, claim del JWT"
+        boolean enabled "default TRUE"
+        timestamptz created_at
+    }
+
+    TOTP_CREDENTIALS {
+        uuid id PK
+        uuid user_id FK "ON DELETE CASCADE"
+        varchar secret "Base32, 6 dígitos / 30 s"
+        boolean verified "TRUE tras /totp/verify-setup"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    WEBAUTHN_CREDENTIALS {
+        uuid id PK
+        uuid user_id FK "ON DELETE CASCADE"
+        varchar credential_id "255, id del autenticador"
+        bytea public_key "X.509 SubjectPublicKeyInfo"
+        bigint sign_count "anti-clonado, debe crecer"
+        varchar device_name "100"
+        timestamptz created_at
+    }
