@@ -1,0 +1,33 @@
+---
+title: Claves en Redis — Authentication Service
+---
+graph LR
+    subgraph MFA["Sesión MFA (login en 2 pasos)"]
+        K1["mfa:&lt;mfaSessionToken&gt;<br/>→ userId<br/>TTL 5 min"]
+        K2["webauthn:challenge:&lt;userId&gt;<br/>→ challenge<br/>TTL 5 min"]
+    end
+
+    subgraph RT["Refresh Tokens (rotación por familia)"]
+        K3["refresh:&lt;token&gt;<br/>→ userId:familyId<br/>TTL 7 días"]
+        K4["refresh:used:&lt;token&gt;<br/>→ 1 (SETNX)<br/>TTL 7 días"]
+        K5["family:revoked:&lt;familyId&gt;<br/>→ 1<br/>TTL 7 días"]
+    end
+
+    subgraph AT["Access Tokens revocados"]
+        K6["blacklist:&lt;jti&gt;<br/>→ revoked<br/>TTL = exp − ahora"]
+    end
+
+    Login["POST /login"] -->|SET| K1
+    WA["/webauthn/*/init"] -->|SET| K2
+    Verify["POST /mfa/verify<br/>/webauthn/authenticate/complete"] -->|DEL| K1
+    Verify -->|"emite (TOTP)"| K3
+    Consume["RefreshTokenService.consume"] -->|GET| K3
+    Consume -->|"SETNX — falla = reuso"| K4
+    Consume -->|"SET si hay reuso"| K5
+    Logout["TokenBlacklistService.blacklist"] -->|SET| K6
+    Filter["JwtAuthenticationFilter"] -->|EXISTS| K6
+
+    classDef key fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef op fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class K1,K2,K3,K4,K5,K6 key
+    class Login,WA,Verify,Consume,Logout,Filter op
