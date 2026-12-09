@@ -1,0 +1,64 @@
+---
+title: Registro, login y MFA con TOTP — Authentication Service
+---
+sequenceDiagram
+    autonumber
+    actor U as Usuario / App
+    participant GW as API Gateway
+    participant AS as auth-service
+    participant PG as postgres-authn
+    participant R as Redis
+
+    rect rgb(241, 245, 249)
+    Note over U,PG: 1 · Registro — POST /api/auth/register
+    U->>GW: email, password, role, department
+    GW->>AS: /api/auth/register
+    AS->>PG: existsByEmail(email)
+    alt email ya registrado
+        AS-->>U: 409 Conflict
+    else email libre
+        AS->>AS: BCrypt(password)
+        AS->>PG: INSERT users
+        AS-->>U: 201 Created {id, email, role, department}
+    end
+    end
+
+    rect rgb(219, 234, 254)
+    Note over U,R: 2 · Login (primer factor) — POST /api/auth/login
+    U->>GW: email, password
+    GW->>AS: /api/auth/login
+    AS->>PG: findByEmail(email)
+    alt usuario inexistente o password incorrecto
+        AS-->>U: 401 (mensaje genérico, sin revelar cuál falló)
+    else credenciales OK
+        AS->>R: SET mfa:<mfaSessionToken> = userId (TTL 5 min)
+        AS-->>U: 200 {mfaSessionToken, mfaMethod: "TOTP"}
+    end
+    end
+
+    rect rgb(254, 243, 199)
+    Note over U,R: 3 · Alta de TOTP (solo la primera vez)
+    U->>AS: POST /totp/setup {mfaSessionToken}
+    AS->>R: GET mfa:<token> → userId
+    AS->>PG: INSERT totp_credentials (verified = false)
+    AS-->>U: {secret, qrCodeUrl}
+    U->>U: Escanea el QR en la app autenticadora
+    U->>AS: POST /totp/verify-setup {mfaSessionToken, totpCode}
+    AS->>PG: UPDATE totp_credentials SET verified = true
+    AS-->>U: 200 "TOTP configured correctly"
+    end
+
+    rect rgb(220, 252, 231)
+    Note over U,R: 4 · Segundo factor — POST /api/auth/mfa/verify
+    U->>AS: {mfaSessionToken, totpCode}
+    AS->>R: GET mfa:<token> → userId
+    AS->>PG: findByUserId → secret, verified
+    alt sesión expirada, TOTP no verificado o código inválido
+        AS-->>U: 401
+    else código válido
+        AS->>R: DEL mfa:<token> (sesión MFA de un solo uso)
+        AS->>AS: Firma JWT RS256 {sub, role, department, jti, exp 15 min}
+        AS->>R: SET refresh:<token> = userId:familyId (TTL 7 días)
+        AS-->>U: 200 {accessToken, refreshToken}
+    end
+    end
