@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)
-  public ResponseEntity<String> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
+  public ResponseEntity<String> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid request data");
   }
 
