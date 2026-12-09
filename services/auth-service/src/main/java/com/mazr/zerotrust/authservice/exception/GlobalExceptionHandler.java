@@ -20,11 +20,15 @@ public class GlobalExceptionHandler {
   public ResponseEntity<String> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid request data");
   }
-  
+
   @ExceptionHandler(InvalidCredentialsException.class)
   public ResponseEntity<Map<String, String>> invalidCredentialsExceptionException(InvalidCredentialsException ex) {
     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", ex.getMessage()));
   }
 
+  @ExceptionHandler(InvalidTokenException.class)
+  public ResponseEntity<Map<String, String>> handleInvalidToken(InvalidTokenException ex) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", ex.getMessage()));
+  }
 
 }
