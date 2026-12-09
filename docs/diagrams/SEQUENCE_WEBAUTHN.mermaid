@@ -1,0 +1,49 @@
+---
+title: MFA con WebAuthn (registro y autenticación de dispositivo)
+---
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant D as Autenticador<br/>(llave / passkey)
+    participant AS as auth-service
+    participant R as Redis
+    participant PG as postgres-authn
+
+    Note over U,PG: Requisito: login con password OK → mfaSessionToken vigente (mfa:<token> en Redis)
+
+    rect rgb(254, 243, 199)
+    Note over U,PG: A · Registro del dispositivo
+    U->>AS: POST /webauthn/register/init {mfaSessionToken}
+    AS->>R: GET mfa:<token> → userId
+    AS->>R: SET webauthn:challenge:<userId> = challenge (TTL 5 min)
+    AS-->>U: {challenge, userId}
+    U->>D: Firmar challenge
+    D-->>U: credentialId, publicKey, signature
+    U->>AS: POST /webauthn/register/complete
+    AS->>R: GET webauthn:challenge:<userId>
+    AS->>AS: Verifica firma SHA256withECDSA con la publicKey recibida
+    AS->>R: DEL webauthn:challenge:<userId>
+    AS->>PG: INSERT webauthn_credentials (sign_count = 0)
+    AS-->>U: 200 "WebAuthn successfully registered"
+    end
+
+    rect rgb(220, 252, 231)
+    Note over U,PG: B · Autenticación con el dispositivo
+    U->>AS: POST /webauthn/authenticate/init {mfaSessionToken}
+    AS->>R: SET webauthn:challenge:<userId> = challenge (TTL 5 min)
+    AS-->>U: {challenge}
+    U->>D: Firmar challenge
+    D-->>U: credentialId, signature, signCount
+    U->>AS: POST /webauthn/authenticate/complete
+    AS->>R: GET webauthn:challenge:<userId>
+    AS->>PG: findByCredentialId → publicKey, sign_count
+    AS->>AS: Verifica firma con la publicKey guardada
+    alt challenge expirado, firma inválida o signCount ≤ guardado (posible clon)
+        AS-->>U: 401
+    else todo válido
+        AS->>PG: UPDATE sign_count
+        AS->>R: DEL webauthn:challenge:<userId>, DEL mfa:<token>
+        AS-->>U: 200 "WebAuthn successfully verified"
+        Note right of AS: Pendiente: emitir accessToken + refreshToken<br/>como en /mfa/verify (hoy solo responde el mensaje)
+    end
+    end
