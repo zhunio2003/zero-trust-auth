@@ -1,57 +1,77 @@
+---
+title: Arquitectura inicial — ZeroTrust Auth Platform
+---
 graph TB
-    %% Clientes externos
-    Dashboard["Admin Dashboard\n(React)"]
-    ExtApp["Apps externas"]
+    %% ── Clientes externos ──
+    subgraph Clients["Clientes"]
+        Dashboard["Admin Dashboard<br/>(React)"]
+        ExtApp["Apps externas"]
+    end
 
-    %% Infraestructura de entrada
-    Gateway["API Gateway\nEntrada única · Rate limiting"]
+    %% ── Infraestructura de entrada ──
+    Gateway["API Gateway<br/>Spring Cloud Gateway<br/>Entrada única · Ruteo"]
 
-    %% Servicios de negocio
-    AuthN["Authentication Service\nJava + Spring Boot\nLogin · Tokens "]
-    AuthZ["Authorization Service\nJava + Spring Boot\nValida tokens · ABAC"]
-    ML["ML / Anomaly Detection\nPython + FastAPI\nScore de confianza"]
-    AuditLog["Audit Log Service\nJava + Spring Boot\nLogs · Hash chaining"]
+    %% ── Servicios de negocio (dominio IAM) ──
+    subgraph Domain["Microservicios del dominio IAM"]
+        AuthN["Authentication Service<br/>Java + Spring Boot<br/><i>¿Quién sos?</i><br/>Login · MFA · JWT · Rate limiting"]
+        AuthZ["Authorization Service<br/>Java + Spring Boot<br/><i>¿Podés hacer esto?</i><br/>Atributos del JWT · ABAC"]
+        ML["ML / Policy Engine<br/>Python + FastAPI<br/><i>¿Es comportamiento normal?</i><br/>Score de confianza · Evaluación ABAC"]
+        AuditLog["Audit Log Service<br/>Java + Spring Boot<br/><i>¿Qué pasó, quién y cuándo?</i><br/>Logs inmutables · Hash chaining"]
+    end
 
-    %% Mensajería asíncrona
-    Kafka["Apache Kafka\nMensajería asíncrona"]
+    %% ── Mensajería asíncrona ──
+    Kafka{{"Apache Kafka<br/>Bus de eventos"}}
 
-    %% Infraestructura de persistencia
-    Redis[("Redis\nSesiones · TTL")]
-    Postgres[("PostgreSQL\nUsuarios · Políticas ABAC")]
-    Mongo[("MongoDB\nAudit logs")]
+    %% ── Persistencia (database per service) ──
+    subgraph Storage["Persistencia — database per service"]
+        Redis[("Redis<br/>Refresh tokens · Blacklist<br/>Rate limiting · Sesiones MFA")]
+        PG_AuthN[("PostgreSQL AuthN<br/>Usuarios · Credenciales MFA")]
+        PG_AuthZ[("PostgreSQL AuthZ<br/>Políticas ABAC")]
+        Mongo_ML[("MongoDB ML<br/>Comportamiento histórico")]
+        Mongo_Audit[("MongoDB Audit<br/>Eventos encadenados")]
+    end
 
-    %% Observabilidad
-    Obs["Prometheus + Grafana\n+ OpenTelemetry"]
+    %% ── Observabilidad ──
+    Obs["Prometheus + Grafana<br/>+ OpenTelemetry"]
 
-    %% --- Conexiones ---
-
-    %% Clientes → Gateway (HTTPS)
+    %% ════════ Flujo síncrono (REST) ════════
     Dashboard -->|HTTPS| Gateway
     ExtApp -->|HTTPS| Gateway
+    Gateway -->|"/api/auth/**"| AuthN
+    Gateway -->|"/api/authz/**"| AuthZ
+    Gateway -->|"/api/audit/**"| AuditLog
+    AuthZ -->|"REST: evaluar política + score"| ML
 
-    %% Gateway → Servicios (REST síncrono)
-    Gateway -->|REST síncrono| AuthN
+    %% ════════ Flujo asíncrono (eventos) ════════
+    AuthN -.->|"auth events"| Kafka
+    AuthZ -.->|"access decisions"| Kafka
+    ML -.->|"evaluaciones"| Kafka
+    Kafka -.->|consume| AuditLog
+    Kafka -.->|"consume (entrenamiento)"| ML
 
-    %% Auth → Authorization (score de confianza, síncrono)
-    AuthN -->|score de confianza| AuthZ
-
-    %% Servicios → Kafka (eventos asíncronos)
-    AuthN -->|evento autenticación| Kafka
-    AuthZ -->|evento autorización| Kafka
-    ML -->|score de anomalía| Kafka
-
-    %% Kafka → consumidores
-    Kafka -->|consume evento| AuditLog
-    Kafka -->|consume evento| ML
-
-    %% Servicios → Persistencia
+    %% ════════ Persistencia ════════
     AuthN --- Redis
-    AuthN --- Postgres
-    AuthZ --- Postgres
-    AuditLog --- Mongo
+    AuthN --- PG_AuthN
+    AuthZ --- PG_AuthZ
+    ML --- Mongo_ML
+    AuditLog --- Mongo_Audit
 
-    %% Observabilidad transversal
-    AuthN -.->|métrica| Obs
-    AuthZ -.->|métricas| Obs
-    ML -.->|métricas| Obs
-    AuditLog -.->|métricas| Obs
+    %% ════════ Observabilidad transversal ════════
+    Domain -.->|métricas| Obs
+
+    %% ════════ Estilos ════════
+    classDef client fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef gateway fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef java fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef python fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef broker fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef db fill:#e2e8f0,stroke:#475569,color:#0f172a
+    classDef obs fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+
+    class Dashboard,ExtApp client
+    class Gateway gateway
+    class AuthN,AuthZ,AuditLog java
+    class ML python
+    class Kafka broker
+    class Redis,PG_AuthN,PG_AuthZ,Mongo_ML,Mongo_Audit db
+    class Obs obs
