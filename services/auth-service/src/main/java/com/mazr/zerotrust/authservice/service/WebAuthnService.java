@@ -71,7 +71,7 @@ public class WebAuthnService {
 
   public WebAuthnAuthenticationResponse initiateAuthentication(WebAuthnAuthenticationRequest dto) {
 
-    UUID userId = resolveUseId(dto.getMfaSessionToken());
+    UUID userId = resolveUseId(dto.mfaSessionToken());
     String challenge = UUID.randomUUID().toString();
 
     redisTemplate.opsForValue().set(

@@ -1,14 +1,9 @@
 package com.mazr.zerotrust.authservice.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
-public class WebAuthnAuthenticationRequest {
-
-  @NotBlank
-  private String mfaSessionToken;
-
+public record WebAuthnAuthenticationRequest(
+    @NotBlank
+    String mfaSessionToken
+) {
 }
