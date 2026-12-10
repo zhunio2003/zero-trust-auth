@@ -87,7 +87,7 @@ public class WebAuthnService {
   }
 
   public MfaVerifyResponse completeAuthentication(WebAuthnAuthenticationCompleteRequest dto) {
-    UUID userId = resolveUseId(dto.getMfaSessionToken());
+    UUID userId = resolveUseId(dto.mfaSessionToken());
 
     String challenge = redisTemplate.opsForValue().get("webauthn:challenge:" + userId);
 
@@ -96,20 +96,20 @@ public class WebAuthnService {
     }
 
     WebauthnCredential credential = webAuthnCredentialRepository
-        .findByCredentialId(dto.getCredentialId())
+        .findByCredentialId(dto.credentialId())
         .orElseThrow(InvalidCredentialsException::new);
 
-    verifySignature(credential.getPublicKey(), challenge, dto.getSignature());
+    verifySignature(credential.getPublicKey(), challenge, dto.signature());
 
-    if (dto.getSignCount() <= credential.getSignCount()) {
+    if (dto.signCount() <= credential.getSignCount()) {
         throw new InvalidCredentialsException();
     }
 
-    credential.setSignCount(dto.getSignCount());
+    credential.setSignCount(dto.signCount());
     webAuthnCredentialRepository.save(credential);
 
     redisTemplate.delete("webauthn:challenge:" + userId);
-    redisTemplate.delete("mfa:" + dto.getMfaSessionToken());
+    redisTemplate.delete("mfa:" + dto.mfaSessionToken());
 
     return MfaVerifyResponse.builder()
         .message("WebAuthn successfully verified")
