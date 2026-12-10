@@ -23,10 +23,10 @@ public class LoginService {
   private final StringRedisTemplate redisTemplate;
 
   public LoginResponse login(LoginRequest dto) {
-    var user = userRepository.findByEmail(dto.getEmail())
+    var user = userRepository.findByEmail(dto.email())
         .orElseThrow(InvalidCredentialsException::new);
 
-    if (!passwordEncoder.matches(dto.getPassword(), user.getPasswordHash())) {
+    if (!passwordEncoder.matches(dto.password(), user.getPasswordHash())) {
         throw new InvalidCredentialsException();
     }
 

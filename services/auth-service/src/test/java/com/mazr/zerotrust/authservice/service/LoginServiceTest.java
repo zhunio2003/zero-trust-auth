@@ -41,10 +41,7 @@ class LoginServiceTest {
 
     when(redisTemplate.opsForValue()).thenReturn(ops);
 
-    LoginRequest request = new LoginRequest();
-
-    request.setEmail("test@gmai.com");
-    request.setPassword("12345");
+    LoginRequest request = new LoginRequest("test@gmai.com", "12345");
 
     User user = User.builder()
             .id(UUID.randomUUID())
@@ -65,10 +62,7 @@ class LoginServiceTest {
     @Test
     void loginEmailNotExistsThrowsException() {
 
-        LoginRequest request = new LoginRequest();
-
-        request.setEmail("existing@gmail.com");
-        request.setPassword("12345");
+        LoginRequest request = new LoginRequest("existing@gmail.com", "12345");
 
         when(userRepository.findByEmail("existing@gmail.com")).thenReturn(Optional.empty());
 
@@ -80,10 +74,7 @@ class LoginServiceTest {
     @Test
     void loginPasswordIncorrectThrowsException() {
 
-        LoginRequest request = new LoginRequest();
-
-        request.setEmail("existing@gmail.com");
-        request.setPassword("12345");
+        LoginRequest request = new LoginRequest("existing@gmail.com", "12345");
 
         User user = User.builder()
             .id(UUID.randomUUID())

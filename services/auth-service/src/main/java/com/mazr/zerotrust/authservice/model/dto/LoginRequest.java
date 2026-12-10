@@ -2,18 +2,13 @@ package com.mazr.zerotrust.authservice.model.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
-public class LoginRequest {
+public record LoginRequest(
+    @NotBlank
+    @Email
+    String email,
 
-  @NotBlank
-  @Email
-  private String email;
-
-  @NotBlank
-  private String password;
-
+    @NotBlank
+    String password
+) {
 }
