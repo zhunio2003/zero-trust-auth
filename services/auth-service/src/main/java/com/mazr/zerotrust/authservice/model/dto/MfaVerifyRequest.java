@@ -1,17 +1,12 @@
 package com.mazr.zerotrust.authservice.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.Setter;
 
-@Setter
-@Getter
-public class MfaVerifyRequest {
+public record MfaVerifyRequest(
+    @NotBlank
+    String mfaSessionToken,
 
-  @NotBlank
-  private String mfaSessionToken;
-
-  @NotBlank
-  private String totpCode;
-
+    @NotBlank
+    String totpCode
+) {
 }

@@ -83,12 +83,12 @@ public class TotpService {
 
   public MfaVerifyResponse verifySetup(MfaVerifyRequest dto) {
 
-    UUID userId = resolveUserId(dto.getMfaSessionToken());
+    UUID userId = resolveUserId(dto.mfaSessionToken());
 
     TotpCredential credential = totpCredentialRepository.findByUserId(userId)
         .orElseThrow(InvalidCredentialsException::new);
 
-    if (!validateCode(credential.getSecret(), dto.getTotpCode())) {
+    if (!validateCode(credential.getSecret(), dto.totpCode())) {
       throw new InvalidCredentialsException();
     }
 
@@ -102,7 +102,7 @@ public class TotpService {
 
   public MfaVerifyResponse verify(MfaVerifyRequest dto) {
 
-    UUID userId = resolveUserId(dto.getMfaSessionToken());
+    UUID userId = resolveUserId(dto.mfaSessionToken());
 
     TotpCredential credential = totpCredentialRepository.findByUserId(userId)
         .orElseThrow(InvalidCredentialsException::new);
@@ -111,11 +111,11 @@ public class TotpService {
         throw new InvalidCredentialsException();
     }
 
-    if (!validateCode(credential.getSecret(), dto.getTotpCode())) {
+    if (!validateCode(credential.getSecret(), dto.totpCode())) {
       throw new InvalidCredentialsException();
     }
 
-    redisTemplate.delete("mfa:" + dto.getMfaSessionToken());
+    redisTemplate.delete("mfa:" + dto.mfaSessionToken());
 
     User user = userRepository.findById(userId).orElseThrow(InvalidCredentialsException::new);
 

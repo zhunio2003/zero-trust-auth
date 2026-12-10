@@ -75,9 +75,7 @@ class TotpServiceTest {
         when(ops.get("mfa:" + mfaSessionToken)).thenReturn(userId);
         when(totpCredentialRepository.findByUserId(UUID.fromString(userId))).thenReturn(Optional.of(credential));
 
-        MfaVerifyRequest request = new MfaVerifyRequest();
-        request.setMfaSessionToken(mfaSessionToken);
-        request.setTotpCode("000000");
+        MfaVerifyRequest request = new MfaVerifyRequest(mfaSessionToken, "000000");
 
         // Act and Assert
         assertThrows(InvalidCredentialsException.class,
