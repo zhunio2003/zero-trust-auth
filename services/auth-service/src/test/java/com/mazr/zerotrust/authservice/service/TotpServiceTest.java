@@ -53,8 +53,8 @@ class TotpServiceTest {
     TotpSetupResponse response = totpService.setup(request);
 
     // assert
-    assertNotNull(response.getSecret());
-    assertNotNull(response.getQrCodeUrl());
+    assertNotNull(response.secret());
+    assertNotNull(response.qrCodeUrl());
 
   }
 
