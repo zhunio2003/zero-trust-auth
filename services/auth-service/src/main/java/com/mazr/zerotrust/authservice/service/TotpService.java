@@ -40,7 +40,7 @@ public class TotpService {
 
   public TotpSetupResponse setup(TotpSetupRequest dto) {
 
-    UUID userId = resolveUserId(dto.getMfaSessionToken());
+    UUID userId = resolveUserId(dto.mfaSessionToken());
 
     String secret = new DefaultSecretGenerator().generate();
 

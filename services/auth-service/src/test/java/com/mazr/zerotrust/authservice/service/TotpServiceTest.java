@@ -46,8 +46,7 @@ class TotpServiceTest {
     when(redisTemplate.opsForValue()).thenReturn(ops);
     when(ops.get("mfa:" + mfaSessionToken)).thenReturn(userId);
 
-    TotpSetupRequest request = new TotpSetupRequest();
-    request.setMfaSessionToken(mfaSessionToken);
+    TotpSetupRequest request = new TotpSetupRequest(mfaSessionToken);
 
     // Act
     TotpSetupResponse response = totpService.setup(request);
@@ -93,8 +92,7 @@ class TotpServiceTest {
         when(redisTemplate.opsForValue()).thenReturn(ops);
         when(ops.get("mfa:" + mfaSessionToken)).thenReturn(null);
 
-        TotpSetupRequest request = new TotpSetupRequest();
-        request.setMfaSessionToken(mfaSessionToken);
+        TotpSetupRequest request = new TotpSetupRequest(mfaSessionToken);
 
         // Act and Assert
         assertThrows(InvalidCredentialsException.class,
