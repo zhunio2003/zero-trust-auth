@@ -25,7 +25,7 @@ public class WebAuthnService {
 
   public WebAuthnRegistrationInitResponse initializeRegistration(WebAuthnRegistrationInitRequest dto) {
 
-    UUID userId = resolveUseId(dto.getMfaSessionToken());
+    UUID userId = resolveUseId(dto.mfaSessionToken());
 
     String challenge = UUID.randomUUID().toString();
 
