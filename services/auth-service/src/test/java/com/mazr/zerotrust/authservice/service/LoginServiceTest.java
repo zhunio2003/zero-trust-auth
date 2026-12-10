@@ -57,8 +57,8 @@ class LoginServiceTest {
 
     LoginResponse response = loginService.login(request);
 
-    assertNotNull(response.getMfaMethod());
-    assertNotNull(response.getMfaSessionToken());
+    assertNotNull(response.mfaMethod());
+    assertNotNull(response.mfaSessionToken());
 
   }
 
