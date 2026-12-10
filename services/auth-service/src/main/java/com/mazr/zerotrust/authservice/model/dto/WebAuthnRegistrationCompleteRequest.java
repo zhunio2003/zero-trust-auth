@@ -2,30 +2,26 @@ package com.mazr.zerotrust.authservice.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
 import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
 
-@Setter
-@Getter
 @Builder
-public class WebAuthnRegistrationCompleteRequest {
+public record WebAuthnRegistrationCompleteRequest(
+    @NotBlank
+    String mfaSessionToken,
 
-  @NotBlank
-  private String mfaSessionToken;
+    @NotBlank
+    String credentialId,
 
-  @NotBlank
-  private String credentialId;
+    @NotNull
+    byte[] publicKey,
 
-  @NotNull
-  private byte[] publicKey;
+    @NotBlank
+    String signature,
 
-  @NotBlank
-  private String signature;
+    @NotBlank
+    String deviceName,
 
-  @NotBlank
-  private String deviceName;
-
-  private long signCount;
-
+    long signCount
+) {
 }

@@ -43,7 +43,7 @@ public class WebAuthnService {
 
   public WebAuthnRegistrationResponse completeRegistration(WebAuthnRegistrationCompleteRequest dto) {
 
-    UUID userId = resolveUseId(dto.getMfaSessionToken());
+    UUID userId = resolveUseId(dto.mfaSessionToken());
 
     String challenge = redisTemplate.opsForValue().get("webauthn:challenge:" + userId);
 
@@ -51,15 +51,15 @@ public class WebAuthnService {
         throw new InvalidCredentialsException();
     }
 
-    verifySignature(dto.getPublicKey(), challenge, dto.getSignature());
+    verifySignature(dto.publicKey(), challenge, dto.signature());
 
     redisTemplate.delete("webauthn:challenge:" + userId);
     webAuthnCredentialRepository.save(WebauthnCredential.builder()
             .userId(userId)
-            .credentialId(dto.getCredentialId())
-            .publicKey(dto.getPublicKey())
+            .credentialId(dto.credentialId())
+            .publicKey(dto.publicKey())
             .signCount(0L)
-            .deviceName(dto.getDeviceName())
+            .deviceName(dto.deviceName())
         .build()
     );
 
