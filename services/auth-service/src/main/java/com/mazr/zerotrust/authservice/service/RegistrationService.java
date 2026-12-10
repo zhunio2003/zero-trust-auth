@@ -20,15 +20,15 @@ public class RegistrationService {
 
   public RegisterResponse register(RegisterRequest dto) {
 
-    if (userRepository.existsByEmail(dto.getEmail())) {
-      throw new EmailAlreadyExistsException(dto.getEmail());
+    if (userRepository.existsByEmail(dto.email())) {
+      throw new EmailAlreadyExistsException(dto.email());
     }   
     
     User user = User.builder()
-      .email(dto.getEmail())
-      .passwordHash(passwordEncoder.encode(dto.getPassword()))
-      .role(dto.getRole())
-      .department(dto.getDepartment())
+      .email(dto.email())
+      .passwordHash(passwordEncoder.encode(dto.password()))
+      .role(dto.role())
+      .department(dto.department())
       .enabled(true)
       .build();
 

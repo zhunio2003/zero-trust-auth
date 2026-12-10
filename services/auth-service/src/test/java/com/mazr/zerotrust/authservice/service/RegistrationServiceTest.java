@@ -37,11 +37,7 @@ class RegistrationServiceTest {
   @Test
   void registerSuccess() {
 
-    RegisterRequest request = new RegisterRequest();
-    request.setEmail("test@example.com");
-    request.setPassword("Password123!");
-    request.setRole("USER");
-    request.setDepartment("Engineering");
+    RegisterRequest request = new RegisterRequest("test@example.com", "Password123!", "USER", "Engineering");
 
     User saved = User.builder()
       .id(UUID.randomUUID())
@@ -70,11 +66,7 @@ class RegistrationServiceTest {
   @Test
   void registerEmailAlreadyExistsThrowsException() {
 
-    RegisterRequest request = new RegisterRequest();
-    request.setEmail("existing@example.com");
-    request.setRole("USER");
-    request.setDepartment("Engineering");
-    request.setPassword("Password123!");
+    RegisterRequest request = new RegisterRequest("existing@example.com", "Password123!", "USER", "Engineering");
 
     when(userRepository.existsByEmail("existing@example.com")).thenReturn(true);
 
@@ -86,12 +78,7 @@ class RegistrationServiceTest {
   @Test
   void registerResponseDoesNotContainPassword() {
 
-    RegisterRequest request = new RegisterRequest();
-
-    request.setEmail("test@example.com");
-    request.setPassword("Password123!");
-    request.setRole("USER");
-    request.setDepartment("Engineering");
+    RegisterRequest request = new RegisterRequest("test@example.com", "Password123!", "USER", "Engineering");
 
     User saved = User.builder()
       .id(UUID.randomUUID())
