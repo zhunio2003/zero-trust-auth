@@ -59,11 +59,11 @@ class RegistrationServiceTest {
 
     RegisterResponse response = registrationService.register(request);
 
-    assertNotNull(response.getId());
-    assertEquals("test@example.com", response.getEmail());
-    assertEquals("USER", response.getRole());
-    assertEquals("Engineering", response.getDepartment());
-    assertNotNull(response.getCreatedAt());
+    assertNotNull(response.id());
+    assertEquals("test@example.com", response.email());
+    assertEquals("USER", response.role());
+    assertEquals("Engineering", response.department());
+    assertNotNull(response.createdAt());
 
   }
 
@@ -110,7 +110,7 @@ class RegistrationServiceTest {
     RegisterResponse response = registrationService.register(request);
 
     assertNotNull(response);
-    assertEquals("test@example.com", response.getEmail());
+    assertEquals("test@example.com", response.email());
 
   }
 
