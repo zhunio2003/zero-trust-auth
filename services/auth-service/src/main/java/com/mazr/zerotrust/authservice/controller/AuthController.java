@@ -1,13 +1,9 @@
 package com.mazr.zerotrust.authservice.controller;
 
 import com.mazr.zerotrust.authservice.model.dto.*;
-import com.mazr.zerotrust.authservice.service.WebAuthnService;
+import com.mazr.zerotrust.authservice.service.*;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.mazr.zerotrust.authservice.service.LoginService;
-import com.mazr.zerotrust.authservice.service.RegistrationService;
-import com.mazr.zerotrust.authservice.service.TotpService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +23,7 @@ public class AuthController {
   private final LoginService loginService;
   private final TotpService totpService;
   private final WebAuthnService webAuthnService;
+  private final SessionService sessionService;
 
   @PostMapping("/register")
   public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest dto) {
