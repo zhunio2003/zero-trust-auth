@@ -2,6 +2,7 @@ package com.mazr.zerotrust.authservice.controller;
 
 import com.mazr.zerotrust.authservice.model.dto.*;
 import com.mazr.zerotrust.authservice.service.*;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,14 +28,18 @@ public class AuthController {
 
   @PostMapping("/register")
   public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest dto) {
-
     RegisterResponse response = registrationService.register(dto);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
+  @PostMapping("/refresh")
+  public ResponseEntity<MfaVerifyResponse> refresh(@Valid @RequestBody RefreshRequest dto, HttpServletRequest request) {
+    MfaVerifyResponse response = sessionService.refresh(dto, request.getRemoteAddr(), request.getHeader("User-Agent"));
+    return ResponseEntity.ok(response);
+  }
+
   @PostMapping("/login")
   public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest dto) {
-
     return ResponseEntity.ok(loginService.login(dto));
   }
 
