@@ -30,7 +30,12 @@ public class SecurityConfig {
           .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
           .authorizeHttpRequests(auth -> auth
               .requestMatchers(
-                "/api/auth/**",
+                "/api/auth/register",
+                  "/api/auth/login",
+                  "/api/auth/refresh",
+                  "/api/auth/mfa/verify",
+                  "/api/auth/totp/**",
+                  "/api/auth/webauthn/**",
                   "/swagger-ui/**",
                   "/swagger-ui.html",
                   "/v3/api-docs/**",
