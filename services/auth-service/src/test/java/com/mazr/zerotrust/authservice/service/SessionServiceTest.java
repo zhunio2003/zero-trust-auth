@@ -2,6 +2,7 @@ package com.mazr.zerotrust.authservice.service;
 
 import com.mazr.zerotrust.authservice.event.EventPublisher;
 import com.mazr.zerotrust.authservice.repository.UserRepository;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -17,4 +18,9 @@ public class SessionServiceTest {
 
     @InjectMocks
     private SessionService sessionService;
+
+    @Test
+    void refreshSuccessReturnsNewTokens() {
+
+    }
 }
