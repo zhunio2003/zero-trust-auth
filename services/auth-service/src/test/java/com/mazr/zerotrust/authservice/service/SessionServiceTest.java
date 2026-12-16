@@ -1,6 +1,10 @@
 package com.mazr.zerotrust.authservice.service;
 
 import com.mazr.zerotrust.authservice.event.EventPublisher;
+import com.mazr.zerotrust.authservice.model.dto.MfaVerifyResponse;
+import com.mazr.zerotrust.authservice.model.dto.RefreshRequest;
+import com.mazr.zerotrust.authservice.model.entity.User;
+import com.mazr.zerotrust.authservice.model.event.AuthEvent;
 import com.mazr.zerotrust.authservice.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -8,8 +12,16 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 @ExtendWith(MockitoExtension.class)
-public class SessionServiceTest {
+class SessionServiceTest {
 
     @Mock private RefreshTokenService refreshTokenService;
     @Mock private JwtService jwtService;
@@ -21,6 +33,22 @@ public class SessionServiceTest {
 
     @Test
     void refreshSuccessReturnsNewTokens() {
+
+        UUID userId = UUID.randomUUID();
+        UUID familyId = UUID.randomUUID();
+        User user = User.builder().id(userId).build();
+
+        when(refreshTokenService.consume("old-refresh-token")).thenReturn(new RefreshSession(userId, familyId));
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+        when(jwtService.generateToken(user)).thenReturn("new-access-token");
+        when(refreshTokenService.generateRefreshToken(userId, familyId)).thenReturn("new-refresh-token");
+
+        MfaVerifyResponse response = sessionService.refresh(new RefreshRequest("old-refresh-token"), "127.0.0.1", "Junit");
+
+        assertEquals("new-access-token", response.accessToken());
+        assertEquals("new-refresh-token", response.refreshToken());
+        verify(refreshTokenService).generateRefreshToken(userId, familyId);
+        verify(eventPublisher).publish(any(AuthEvent.class));
 
     }
 }
