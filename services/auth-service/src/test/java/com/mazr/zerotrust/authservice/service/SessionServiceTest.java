@@ -1,6 +1,7 @@
 package com.mazr.zerotrust.authservice.service;
 
 import com.mazr.zerotrust.authservice.event.EventPublisher;
+import com.mazr.zerotrust.authservice.exception.InvalidTokenException;
 import com.mazr.zerotrust.authservice.model.dto.MfaVerifyResponse;
 import com.mazr.zerotrust.authservice.model.dto.RefreshRequest;
 import com.mazr.zerotrust.authservice.model.entity.User;
@@ -16,9 +17,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class SessionServiceTest {
@@ -49,6 +50,19 @@ class SessionServiceTest {
         assertEquals("new-refresh-token", response.refreshToken());
         verify(refreshTokenService).generateRefreshToken(userId, familyId);
         verify(eventPublisher).publish(any(AuthEvent.class));
+
+    }
+
+    @Test
+    void refreshWithInvalidTokenThrowsException() {
+
+        when(refreshTokenService.consume("old-refresh-token")).thenThrow(new InvalidTokenException());
+
+        assertThrows(InvalidTokenException.class, () ->
+            sessionService.refresh(new RefreshRequest("old-refresh-token"), "127.0.0.1", "Junit")
+        );
+        verify(jwtService, never()).generateToken(any());
+        verify(eventPublisher, never()).publish(any());
 
     }
 }
