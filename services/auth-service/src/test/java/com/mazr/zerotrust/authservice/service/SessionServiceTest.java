@@ -9,6 +9,7 @@ import com.mazr.zerotrust.authservice.model.event.AuthEvent;
 import com.mazr.zerotrust.authservice.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -44,12 +45,17 @@ class SessionServiceTest {
         when(jwtService.generateToken(user)).thenReturn("new-access-token");
         when(refreshTokenService.generateRefreshToken(userId, familyId)).thenReturn("new-refresh-token");
 
-        MfaVerifyResponse response = sessionService.refresh(new RefreshRequest("old-refresh-token"), "127.0.0.1", "Junit");
+        MfaVerifyResponse response = sessionService.refresh(
+            new RefreshRequest("old-refresh-token"), "127.0.0.1", "Junit");
 
         assertEquals("new-access-token", response.accessToken());
         assertEquals("new-refresh-token", response.refreshToken());
         verify(refreshTokenService).generateRefreshToken(userId, familyId);
-        verify(eventPublisher).publish(any(AuthEvent.class));
+
+        ArgumentCaptor<AuthEvent> captor = ArgumentCaptor.forClass(AuthEvent.class);
+
+        verify(eventPublisher).publish(captor.capture());
+        assertEquals("REFRESH_SUCCESS", captor.getValue().getResult());
 
     }
 
@@ -62,7 +68,12 @@ class SessionServiceTest {
             sessionService.refresh(new RefreshRequest("old-refresh-token"), "127.0.0.1", "Junit")
         );
         verify(jwtService, never()).generateToken(any());
-        verify(eventPublisher, never()).publish(any());
+
+        ArgumentCaptor<AuthEvent> captor = ArgumentCaptor.forClass(AuthEvent.class);
+        verify(eventPublisher).publish(captor.capture());
+
+        assertEquals("REFRESH_FAILED", captor.getValue().getResult());
 
     }
+
 }
