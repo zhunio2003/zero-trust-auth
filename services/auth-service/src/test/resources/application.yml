@@ -1,16 +1,53 @@
-spring:  
+spring:
   application:
-    name: auth-service  
-  datasource:    
-    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1    
-    driver-class-name: org.h2.Driver    
-    username: sa    
-    password: 12345  
-  jpa:    
-    database-platform: org.hibernate.dialect.H2Dialect  
-  autoconfigure:    
-    exclude:       
-      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration      
+    name: auth-service
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 12345
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
 
-
+jwt:
+  private-key: |
+    MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC2bhYBElDo0G8H
+    Fw35rXNpu7bn1+93IXdjh9aK18SK+aNU30RJXaCWZiIBiIFb7Wc9a0PTarWydeMd
+    lMwabUlb4Hh05Gk3iZ3K3EJO16aWoyUC5FU2rkc8u1XtF6EpfKih2DrEBygyQiPR
+    /bW6Vli7JeO2II+FB/tdPX9ykRGjmH1A2xdfZ1RqhoByQWrLgLK+E/AU0vcM47oR
+    bnd1X1LlAS0JtNf1qpw3c8R0EW2UM1T4ZnrIbAk2Pbaw5+ucLydk63DKxhwg30Z9
+    9tOU1tLWTia1X1JMeixJXCv+OcNcyPMggw09L+Wj/wSIcqN4drVc3Ku5U7DJf7pb
+    mTr6QlNBAgMBAAECggEAFA3LcPA2wTUCc3zTDjaFOKMIMvm/ivC8m04YJTidVCqn
+    jAGkE82NROMyy0jacYTKI8wKD3BMS3MelYahHimT1hv5md3u/AoudJmcV2bo2ufR
+    vnzjqihjz9cHFdJSZslbjzkCEsD3p/ixz9hsNPDffaknXEK9jCHpvaDwROOSFRHT
+    ae8qiuSqXWJgv6bDRd74Kh7RTfHixVCmMm5PR2gaUGMcAkPg9f6PfjAC12uSYPs9
+    +F+Mk1ps7Gpt3qmzgF44sb1jnV57q4wQFz+B5YSTjcREKoAIMWwQTa7BomVUnW5u
+    6JyP0hufhYC/7pNwtUtCx/0MdKp7KP6eTMar7892zQKBgQDh4LMEObTGilcXMn5b
+    m/zG/5YgFfNGx25ntVq8RudtYRtJwqmPd/fKviLs72j3OjllGHqClIyv1nGXDv8r
+    6XubQ6uO/R0786mFSxC5rYp+6MMT5snVNhJdnjbNyeT44eCNDLaNM87GTYiSL3pv
+    hICHQPBILbPTWtCqXwSncTZsjQKBgQDOwh0YblBapp6TiwYWz9j9ST7o+dkG7JSM
+    HAILlq1+HCYMl0a5eAVmrL45o/eUDC/TsRGX9e+GeSXLN3+UEWkuH+Dk9zR7FGPC
+    GApC6NYDTjZscT7N1SVgUy2QsZL3mYcsRRYagiC88CGXp/nxY20Dkv83HFUY9mg7
+    R8gMqhsmhQKBgDzxNRuEvkN6+7hkhTcORQsj1ktd4L9N+3m7snlt3+7g7k3eWYU9
+    5vsqhZ3LklRxvx6JljQ5BCRFBWyuPSaJ3jGr9lOj8wlD2o7+C8stCVroTgnGkNoX
+    tqjPkRXAzShhOQaVUYOTYMycCqb2bGA+LbdQTAQNYKE7tWTiMg1DPF3ZAoGBAI0F
+    YQr00uHBm49O14xfn8TCXKJTJ2/NlVQrFkoJL7RARsN3usltz2FEmUp/R7I2zbg5
+    oaJgIEs7/kcpR18asP7Ax4fkBGuecJxGAVm5rZ77jatRYmDJ7IBSu1VhiLhQgx3y
+    0SyrbODxeDgUXioCgqxZarGQJYqtJlKolw3sSDBxAoGAAP7SVQZK+r/auyO9uMvu
+    YVyAYqRAUEsi4Z/IQrTBUu6ckUHPy2pHNTcgLAbTltnOXVpz1kaKuz9TPPQJOpYu
+    7Adt1UD9r4h9NMgUqwHOtwtiwVBf5t89TvYqu6sNMqRXHb06j0hdx411rbHKT6aW
+    W6kjbDbu8rnzzycmZXXrX70=
+  public-key: |
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtm4WARJQ6NBvBxcN+a1z
+    abu259fvdyF3Y4fWitfEivmjVN9ESV2glmYiAYiBW+1nPWtD02q1snXjHZTMGm1J
+    W+B4dORpN4mdytxCTtemlqMlAuRVNq5HPLtV7RehKXyoodg6xAcoMkIj0f21ulZY
+    uyXjtiCPhQf7XT1/cpERo5h9QNsXX2dUaoaAckFqy4CyvhPwFNL3DOO6EW53dV9S
+    5QEtCbTX9aqcN3PEdBFtlDNU+GZ6yGwJNj22sOfrnC8nZOtwysYcIN9GffbTlNbS
+    1k4mtV9STHosSVwr/jnDXMjzIIMNPS/lo/8EiHKjeHa1XNyruVOwyX+6W5k6+kJT
+    QQIDAQAB
+  access-token-expiry: 15m
+  refresh-token-expiry: 7d
