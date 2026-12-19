@@ -258,7 +258,6 @@ Solo `api-gateway` (:8080) y `frontend` (:80) están expuestos al host. Todos lo
 ---
  
 ## Documentation
-## Documentation
 
 | Document | Description |
 |----------|-------------|
