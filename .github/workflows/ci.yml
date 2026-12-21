@@ -46,9 +46,6 @@ jobs:
   lint-python:
     name: Lint - Python
     runs-on: ubuntu-latest
-    # TODO: Flake8 falla actualmente. No bloqueante temporalmente.
-    # Reactivar (quitar la línea siguiente) cuando se corrijan los errores.
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
