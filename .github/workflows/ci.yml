@@ -147,15 +147,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Check if service was modified
         id: changed
+        env:
+          # push: commit anterior al push. pull_request: base del PR.
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          SERVICE_PATH: ${{ matrix.path }}
         run: |
-          if git diff --name-only HEAD~1 HEAD | grep -q "^${{ matrix.path}}"; then
-            echo "modified=true" >> $GITHUB_OUTPUT
+          # Rama nueva (before = 000...) o push --force (before ya no existe): construir todo.
+          if [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "No usable base commit, building every service"
+            echo "modified=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_SHA" HEAD | grep -q "^$SERVICE_PATH/"; then
+            echo "modified=true" >> "$GITHUB_OUTPUT"
           else
-            echo "modified=false" >> $GITHUB_OUTPUT
+            echo "modified=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up JDK 21 (Java version only)
