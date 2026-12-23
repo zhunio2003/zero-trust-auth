@@ -9,8 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- TOTP setup with QR code and MFA verification, issuing the access and refresh tokens
+- WebAuthn device registration and authentication
+- RS256 JWT issuing and validation, with a Redis blacklist check
+- `POST /api/auth/refresh` with refresh token rotation, reuse detection and family revocation
+- Unit tests for the JWT, TOTP, WebAuthn, refresh token and session services
+
+### Changed
+- Request/response DTOs in auth-service converted to Java records
+
+### Fixed
+- The `/api/auth/**` wildcard was replaced with an explicit list of public endpoints
+
 ### In Progress
-- `feat(auth): implement TOTP enrollment and verification flow (T-02.2.2)`
+- Token issuing after WebAuthn authentication
+- Logout endpoint (US-02.6)
+- Kafka event publishing, currently a mock publisher (TS-02.8)
 
 ---
 
