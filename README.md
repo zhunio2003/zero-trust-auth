@@ -52,6 +52,33 @@ La plataforma ofrece mecanismos de seguridad multicapa, incluyendo MFA, gestión
 
 ---
  
+## Current Status
+
+> Actualizado: 2026-12-22 · El proyecto está en desarrollo activo. Las secciones de características y seguridad describen el diseño objetivo; esta tabla separa lo que ya está en el código de lo que falta.
+
+✅ implementado · 🟡 en progreso · ⚪ planeado
+
+| Componente | Estado | Detalle |
+|---|:---:|---|
+| Registro y login | ✅ | Contraseñas con BCrypt; el login abre una sesión MFA de 5 minutos en Redis |
+| MFA con TOTP | ✅ | Configuración con código QR y verificación; al verificar emite el access token y el refresh token |
+| MFA con WebAuthn | 🟡 | Registro y autenticación con firma ECDSA implementados; la autenticación todavía no emite tokens |
+| Tokens JWT (RS256) | ✅ | Emisión y validación, con consulta de la blacklist en Redis |
+| Refresh tokens | ✅ | Rotación, detección de reutilización y revocación de la familia |
+| Cierre de sesión | 🟡 | El servicio de blacklist existe; falta el endpoint de logout |
+| Eventos de autenticación | 🟡 | El refresh ya los publica, pero con un publicador simulado; falta Kafka |
+| Rate limiting (Token Bucket) | ⚪ | Diferido al Sprint 3 |
+| API Gateway | 🟡 | Enrutamiento a los tres servicios Java; faltan CORS y los filtros de seguridad |
+| Authorization Service (ABAC) | ⚪ | Solo la estructura base |
+| Audit Log Service (hash chaining) | ⚪ | Solo la estructura base |
+| ML / Policy Engine | ⚪ | Solo la estructura base y `GET /health` |
+| Observabilidad | 🟡 | Prometheus y Grafana en Docker Compose; faltan dashboards y alertas |
+| Sitio web del proyecto (Astro) | 🟡 | Landing en español e inglés en desarrollo |
+| Admin Dashboard (React) | ⚪ | Sin iniciar |
+| CI con GitHub Actions | ✅ | Lint, pruebas y build de imágenes Docker |
+
+---
+ 
 ## Architecture Overview
 
 > **Deep dive:** [Arquitectura Detallada](docs/architecture/DETAILED_ARCHITECTURE.md) · [Diagrama de Componentes](docs/diagrams/COMPONENT_DIAGRAM.mermaid)
