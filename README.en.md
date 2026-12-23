@@ -51,6 +51,33 @@ The platform provides multi-layered security mechanisms, including MFA, JWT life
 
 ---
  
+## Current Status
+
+> Updated: 2026-12-22 · The project is under active development. The features and security sections describe the target design; this table separates what is already in the code from what is missing.
+
+✅ implemented · 🟡 in progress · ⚪ planned
+
+| Component | Status | Details |
+|---|:---:|---|
+| Registration and login | ✅ | BCrypt password hashing; login opens a 5-minute MFA session in Redis |
+| MFA with TOTP | ✅ | QR code setup and verification; a successful verification issues the access and refresh tokens |
+| MFA with WebAuthn | 🟡 | Registration and authentication with ECDSA signatures implemented; authentication does not issue tokens yet |
+| JWT tokens (RS256) | ✅ | Issuing and validation, including the Redis blacklist check |
+| Refresh tokens | ✅ | Rotation, reuse detection and family revocation |
+| Logout | 🟡 | The blacklist service exists; the logout endpoint is missing |
+| Authentication events | 🟡 | Refresh already publishes them, but through a mock publisher; Kafka is missing |
+| Rate limiting (Token Bucket) | ⚪ | Deferred to Sprint 3 |
+| API Gateway | 🟡 | Routing to the three Java services; CORS and security filters are missing |
+| Authorization Service (ABAC) | ⚪ | Base structure only |
+| Audit Log Service (hash chaining) | ⚪ | Base structure only |
+| ML / Policy Engine | ⚪ | Base structure and `GET /health` only |
+| Observability | 🟡 | Prometheus and Grafana in Docker Compose; dashboards and alerts are missing |
+| Project website (Astro) | 🟡 | Spanish and English landing page in development |
+| Admin Dashboard (React) | ⚪ | Not started |
+| CI with GitHub Actions | ✅ | Lint, tests and Docker image builds |
+
+---
+ 
 ## Architecture Overview
 
 > **Deep dive:** [Detailed Architecture](docs/architecture/DETAILED_ARCHITECTURE.md) · [Component Diagram](docs/diagrams/COMPONENT_DIAGRAM.mermaid)
