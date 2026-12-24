@@ -156,8 +156,12 @@ jobs:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           SERVICE_PATH: ${{ matrix.path }}
         run: |
+          # Servicio sin Dockerfile todavia: avisar y saltar el build.
+          if [ ! -f "$SERVICE_PATH/Dockerfile" ]; then
+            echo "::warning::$SERVICE_PATH has no Dockerfile yet, skipping image build"
+            echo "modified=false" >> "$GITHUB_OUTPUT"
           # Rama nueva (before = 000...) o push --force (before ya no existe): construir todo.
-          if [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+          elif [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             echo "No usable base commit, building every service"
             echo "modified=true" >> "$GITHUB_OUTPUT"
           elif git diff --name-only "$BASE_SHA" HEAD | grep -q "^$SERVICE_PATH/"; then
