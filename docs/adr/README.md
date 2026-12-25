@@ -30,3 +30,4 @@ La [Definition of Done](../product/DEFINITION_OF_DONE_ZEROTRUST.md) pide uno por
 | [ADR-001](ADR-001-jwt-rs256.md) | Firmar los access tokens con RS256 | Aceptado |
 | [ADR-002](ADR-002-refresh-token-rotation.md) | Rotar los refresh tokens y detectar su reutilización | Aceptado |
 | [ADR-003](ADR-003-access-token-blacklist.md) | Revocar access tokens con una blacklist en Redis | Aceptado |
+| [ADR-004](ADR-004-explicit-public-endpoints.md) | Declarar uno por uno los endpoints públicos | Aceptado |
