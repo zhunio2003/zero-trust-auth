@@ -1,0 +1,29 @@
+# Architecture Decision Records — ZeroTrust Auth Platform
+
+Un ADR registra una decisión técnica relevante: qué problema había, qué se decidió y qué consecuencias tiene.
+La [Definition of Done](../product/DEFINITION_OF_DONE_ZEROTRUST.md) pide uno por cada historia que introduzca una decisión de este tipo.
+
+## Reglas
+
+- Un archivo por decisión: `ADR-NNN-titulo-corto.md`, con numeración correlativa.
+- Un ADR aceptado no se reescribe. Si la decisión cambia, se crea otro y el anterior pasa a **Reemplazado por ADR-NNN**.
+- Estados posibles: **Propuesto**, **Aceptado**, **Reemplazado**.
+
+## Plantilla
+
+```markdown
+# ADR-NNN: Título
+
+**Estado:** Propuesto | Aceptado | Reemplazado por ADR-NNN
+**Implementado en:** clases o archivos
+
+## Contexto
+## Decisión
+## Alternativas consideradas
+## Consecuencias
+```
+
+## Índice
+
+| ADR | Decisión | Estado |
+|---|---|---|
