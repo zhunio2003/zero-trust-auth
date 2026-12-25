@@ -28,3 +28,4 @@ La [Definition of Done](../product/DEFINITION_OF_DONE_ZEROTRUST.md) pide uno por
 | ADR | Decisión | Estado |
 |---|---|---|
 | [ADR-001](ADR-001-jwt-rs256.md) | Firmar los access tokens con RS256 | Aceptado |
+| [ADR-002](ADR-002-refresh-token-rotation.md) | Rotar los refresh tokens y detectar su reutilización | Aceptado |
