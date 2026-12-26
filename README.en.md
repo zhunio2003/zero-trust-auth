@@ -121,9 +121,9 @@ Security is enforced at multiple levels:
 | Backend | Java 21 + Spring Boot 4.0.4 |
 | ML / Policy Engine | Python 3.12 + FastAPI |
 | Messaging | Apache Kafka 3.9 (KRaft) |
-| Relational DB | PostgreSQL 16 |
-| Document DB | MongoDB 7 |
-| Cache / Sessions | Redis 7 |
+| Relational DB | PostgreSQL 17 |
+| Document DB | MongoDB 8 |
+| Cache / Sessions | Redis 8 |
 | Observability | Prometheus + Grafana + OpenTelemetry |
 | Containers | Docker + Docker Compose |
 | CI/CD | GitHub Actions |
