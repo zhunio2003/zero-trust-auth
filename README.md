@@ -301,7 +301,14 @@ Solo `api-gateway` (:8080) y `frontend` (:80) están expuestos al host. Todos lo
  
 ## Architecture Decision Records
 
-> **ADRs:** [`docs/adr/`](docs/adr/)
+| ADR | Decisión |
+|---|---|
+| [ADR-001](docs/adr/ADR-001-jwt-rs256.md) | Firmar los access tokens con RS256 |
+| [ADR-002](docs/adr/ADR-002-refresh-token-rotation.md) | Rotar los refresh tokens y detectar su reutilización |
+| [ADR-003](docs/adr/ADR-003-access-token-blacklist.md) | Revocar access tokens con una blacklist en Redis |
+| [ADR-004](docs/adr/ADR-004-explicit-public-endpoints.md) | Declarar uno por uno los endpoints públicos |
+
+> **Índice y plantilla:** [`docs/adr/`](docs/adr/README.md)
  
 ---
  
