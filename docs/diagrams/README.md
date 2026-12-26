@@ -32,5 +32,5 @@ npx -p @mermaid-js/mermaid-cli mmdc -b white -i docs/diagrams/<NOMBRE>.mermaid -
 ## Pendientes que muestran los diagramas
 
 - `POST /webauthn/authenticate/complete` verifica el dispositivo pero no emite `accessToken` ni `refreshToken` (sí lo hace `/mfa/verify` con TOTP).
-- La rotación de refresh tokens y la blacklist existen en los servicios, pero `AuthController` aún no expone `/refresh` ni `/logout`.
+- `POST /api/auth/refresh` ya está expuesto. La blacklist existe en el servicio, pero `AuthController` aún no expone `/logout` (US-02.6).
 - Rate Limiting (TS-02.7) y la publicación real a Kafka (TS-02.8) están planificados para Sprint 3: hoy el publicador es un `MockEventPublisher`.
