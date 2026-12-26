@@ -161,7 +161,7 @@ zero-trust-auth/
 │       └── mongodb-ml/             # ML behavior data collections
 │
 ├── scripts/                         # Utility scripts
-│   ├── generate-keys.sh             # RSA key pair generation for JWT signing
+│   ├── crypto/generate-keys.sh      # RSA key pair generation for JWT signing
 │   ├── seed-data.sh                 # Test data seeding
 │   └── verify-audit-chain.sh        # Audit log hash chain integrity check
 │
@@ -222,7 +222,7 @@ Each microservice owns its own database (database-per-service principle). No ser
 
 5. Verify the system is running
 ```bash
-   curl http://localhost:8080/health
+   curl http://localhost:8080/actuator/health
 ```
 ### Access points
 
