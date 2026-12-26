@@ -15,12 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - RS256 JWT issuing and validation, with a Redis blacklist check
 - `POST /api/auth/refresh` with refresh token rotation, reuse detection and family revocation
 - Unit tests for the JWT, TOTP, WebAuthn, refresh token and session services
+- Architecture Decision Records ADR-001 to ADR-004 in `docs/adr/`
 
 ### Changed
 - Request/response DTOs in auth-service converted to Java records
+- CI detects modified services across the whole push and skips the image build, with a warning, for services without a Dockerfile
+- Python lint is blocking again in CI
 
 ### Fixed
 - The `/api/auth/**` wildcard was replaced with an explicit list of public endpoints
+- auth-service context test, which lacked the JWT properties and used outdated auto-configuration names
+- README database versions, health check URL and key script path
 
 ### In Progress
 - Token issuing after WebAuthn authentication
