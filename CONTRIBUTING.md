@@ -68,10 +68,10 @@ cp .env.example .env
 ### Start the infrastructure
 
 ```bash
-docker compose up -d
+docker compose up -d postgres-authn postgres-authz mongodb-auditlog mongodb-ml redis kafka prometheus grafana
 ```
 
-All 14 containers should reach `healthy` status. Verify with:
+These 8 containers should reach `healthy` status. The full stack (`docker compose up -d`) needs a `Dockerfile` in every service, and only `api-gateway` has one for now. Verify with:
 
 ```bash
 docker compose ps

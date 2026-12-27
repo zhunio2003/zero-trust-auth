@@ -225,6 +225,11 @@ Each microservice owns its own database (database-per-service principle). No ser
    docker compose up
 ```
 
+   > Only `api-gateway` has a `Dockerfile` for now, so the command above fails when building the other four services. Meanwhile, start only the infrastructure:
+```bash
+   docker compose up -d postgres-authn postgres-authz mongodb-auditlog mongodb-ml redis kafka prometheus grafana
+```
+
 5. Verify the system is running
 ```bash
    curl http://localhost:8080/actuator/health
