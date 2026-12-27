@@ -101,7 +101,7 @@ pytest
 ### Run linting
 
 ```bash
-# Java — Checkstyle (Google Style)
+# Java — Checkstyle
 ./gradlew checkstyleMain checkstyleTest
 
 # Python — Flake8
@@ -201,12 +201,12 @@ refactor(auth): extract MFA session logic into MfaSessionService
 
 ### Java
 
-- **Style:** Google Java Style, enforced by Checkstyle (`config/checkstyle/checkstyle.xml`).
-- **Formatting:** 2-space indentation, 100-character line limit.
+- **Style:** based on Google Java Style. Checkstyle enforces the subset defined in `config/checkstyle/checkstyle.xml`.
+- **Formatting:** spaces only, no tabs; 120-character line limit.
 - **Naming:** `camelCase` for methods and variables, `PascalCase` for classes, `UPPER_SNAKE_CASE` for constants.
 - **No hardcoded secrets:** all credentials and sensitive config via environment variables, never in source code.
 - **Field naming:** use domain-accurate names. Example: `passwordHash`, not `password`, for a BCrypt digest.
-- **DTOs:** use `@Builder` for response DTOs. Use Bean Validation annotations (`@NotBlank`, `@Email`, `@Size`) on request DTOs.
+- **DTOs:** write them as Java records. Use `@Builder` for response DTOs. Use Bean Validation annotations (`@NotBlank`, `@Email`, `@Size`) on request DTOs.
 - **Exceptions:** define custom exceptions for domain errors. Map them to HTTP status codes in `GlobalExceptionHandler`.
 
 ### Python
@@ -231,14 +231,14 @@ Every story must have tests before it can be considered done (see `docs/product/
 
 - Framework: JUnit 5 + Mockito (via `spring-boot-starter-test`).
 - Location: `src/test/java/` mirroring the production package structure.
-- Test profile: `application-test.yml` uses H2 in-memory database — no external dependencies required to run unit tests.
+- Test configuration: in auth-service, `src/test/resources/application.yml` replaces the main one and uses an H2 in-memory database — no external dependencies required to run its tests.
 - Each service class must have a corresponding test class covering: happy path, error path, and edge cases.
 
 ```java
 // Naming convention
 class RegistrationServiceTest {
     @Test
-    void registerUser_whenEmailAlreadyExists_throwsUserAlreadyExistsException() { ... }
+    void registerUser_whenEmailAlreadyExists_throwsEmailAlreadyExistsException() { ... }
 
     @Test
     void registerUser_whenValid_savesUserWithHashedPassword() { ... }
@@ -278,7 +278,7 @@ This project implements Zero Trust architecture — security is not an afterthou
 - **Never commit secrets.** No API keys, passwords, private keys, tokens, or connection strings in source code. Use `.env` (excluded from git via `.gitignore`) and reference variables in `application.yml` as `${ENV_VAR_NAME}`.
 - **Enumeration defense.** Authentication endpoints must never reveal whether an email exists. Return the same error message and HTTP status regardless of whether the failure is "email not found" or "wrong password".
 - **MFA is not optional.** Login flows must enforce the MFA session token step — do not add bypass paths.
-- **Secrets in tests.** Test configuration (`application-test.yml`) must not contain real credentials, even for development environments.
+- **Secrets in tests.** Test configuration (`src/test/resources/application.yml`) must not contain real credentials, even for development environments.
 - **Dependencies.** When adding a new dependency, verify it on [Maven Central](https://central.sonatype.com) or [PyPI](https://pypi.org). Do not add dependencies from unknown sources.
 
 If you discover a security vulnerability, **do not open a public issue.** Contact the maintainer directly.
