@@ -294,6 +294,7 @@ Only `api-gateway` (:8080) and `frontend` (:80) are exposed to the host. Every o
 | [Component Diagram](docs/architecture/DETAIL_COMPONENT_DIAGRAM.md) | Components per service |
 | [Deployment Diagram](docs/architecture/DETAIL_DEPLOYMENT_DIAGRAM.md) | Docker networks and containers |
 | [Definition of Done](docs/product/DEFINITION_OF_DONE_ZEROTRUST.md) | 31 verification points across 3 levels |
+| [Auth Service API](docs/api/AUTH_SERVICE_API.md) | Endpoints, errors and login flow |
 | [ADRs](docs/adr/) | Architecture Decision Records |
 
 ---
