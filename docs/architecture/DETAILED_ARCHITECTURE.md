@@ -104,8 +104,8 @@ sequenceDiagram
 | Registro de usuarios | Almacena credenciales hasheadas y datos de perfil en PostgreSQL | — |
 | Login (autenticación inicial) | Verifica credenciales contra PostgreSQL, ejecuta flujo MFA (TOTP / WebAuthn) | S-01: Credential Stuffing, S-02: Phishing de tokens |
 | Emisión de tokens | Genera Access Token (JWT firmado con RS256) y Refresh Token almacenado en Redis | E-01: JWT Manipulation |
-| Validación de tokens | Verifica firma RS256 en memoria y consulta blacklist de tokens revocados en Redis | E-01: JWT Manipulation, E-03: Token Reuse After Revocation |
-| Renovación de tokens | Valida Refresh Token en Redis y emite nuevo Access Token | E-03: Token Reuse After Revocation |
+| Validación de tokens | Verifica firma RS256 en memoria y consulta blacklist de tokens revocados en Redis. Si Redis no responde, rechaza el request con 503 ([ADR-003](../adr/ADR-003-access-token-blacklist.md)) | E-01: JWT Manipulation, E-03: Token Reuse After Revocation |
+| Renovación de tokens | Valida el Refresh Token en Redis y emite un par nuevo. Cada Refresh Token sirve una sola vez; si se reutiliza, se revoca toda su familia ([ADR-002](../adr/ADR-002-refresh-token-rotation.md)) | E-03: Token Reuse After Revocation |
 | Revocación / cierre de sesión | Elimina Refresh Token de Redis inmediatamente y agrega Access Token a blacklist con TTL | E-03: Token Reuse After Revocation |
 | Rate limiting | Algoritmo Token Bucket implementado desde cero con contadores distribuidos en Redis | D-01: Authentication Endpoint Flooding |
 | Emisión de eventos a Kafka | Publica contexto del request (IP, timestamp, user-agent, resultado) para consumo asíncrono por Audit Log y ML | T-01, R-01: Trazabilidad de acciones |
