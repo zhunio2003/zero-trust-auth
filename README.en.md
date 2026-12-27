@@ -214,6 +214,12 @@ Each microservice owns its own database (database-per-service principle). No ser
    ./scripts/crypto/generate-keys.sh
 ```
 
+   Convert the keys to the `.env` format (single-line base64) and paste each result, in single quotes, into `JWT_PRIVATE_KEY` and `JWT_PUBLIC_KEY`:
+```bash
+   openssl pkcs8 -topk8 -nocrypt -in scripts/crypto/private.pem -outform DER | base64 -w0
+   openssl pkey -pubin -in scripts/crypto/public.pem -outform DER | base64 -w0
+```
+
 4. Start all services
 ```bash
    docker compose up
