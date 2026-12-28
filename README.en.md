@@ -232,7 +232,7 @@ Each microservice owns its own database (database-per-service principle). No ser
 
 5. Verify the system is running
 ```bash
-   curl http://localhost:8080/actuator/health
+   curl http://localhost:8080/health
 ```
 ### Access points
 

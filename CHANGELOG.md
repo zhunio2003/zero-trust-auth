@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The `/api/auth/**` wildcard was replaced with an explicit list of public endpoints
 - auth-service context test, which lacked the JWT properties and used outdated auto-configuration names
-- README database versions, health check URL and key script path
+- README database versions and key script path
 
 ### In Progress
 - Token issuing after WebAuthn authentication
