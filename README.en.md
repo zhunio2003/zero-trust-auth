@@ -147,7 +147,8 @@ zero-trust-auth/
 │   ├── ml-policy-engine/            # ML + Policy Engine — Python + FastAPI
 │   └── api-gateway/                 # API Gateway — Java + Spring Boot
 │
-├── frontend/                        # Admin Dashboard — React
+├── frontend/                        # Web frontends
+│   └── zerotrust-auth-site/         # Project website — Astro + Starlight
 │
 ├── infra/                           # Infrastructure configuration
 │   ├── kafka/                       # Kafka broker configuration
@@ -256,6 +257,8 @@ Full API documentation is available via Swagger UI once the system is running:
 | Authorization Service | http://localhost:8082/swagger-ui.html |
 | Audit Log Service | http://localhost:8083/swagger-ui.html |
 | ML / Policy Engine | http://localhost:8000/docs |
+
+> Only the gateway publishes its port on the host. The other URLs work when you run that service directly on your machine, not through Docker Compose. The auth-service endpoints are also listed in [`docs/api/`](docs/api/AUTH_SERVICE_API.md).
 
 ---
  
