@@ -123,7 +123,7 @@ Una plataforma de autenticación y autorización de nivel empresarial, construid
 | **Descripción de la amenaza** | Un administrador realiza una acción crítica — elimina un usuario, modifica una política ABAC, revoca sesiones masivamente — y luego niega haberlo hecho. Sin logs inmutables el sistema no puede probarlo. |
 | **Vector de ataque** | Ausencia de logs inmutables que registren quién ejecutó cada acción, desde dónde y cuándo |
 | **Impacto si tiene éxito** | Imposibilidad de atribuir acciones críticas a usuarios específicos, comprometiendo investigaciones forenses y auditorías de cumplimiento |
-| **Mitigación** | Audit logs inmutables con hash chaining que registran identidad, acción, timestamp e IP de cada operación — ya implementado como feature core del sistema |
+| **Mitigación** | Audit logs inmutables con hash chaining que registran identidad, acción, timestamp e IP de cada operación |
 | **Severidad** | Media |
 
 ---
@@ -153,7 +153,7 @@ Una plataforma de autenticación y autorización de nivel empresarial, construid
 | **Descripción de la amenaza** | El atacante bombardea el endpoint de autenticación con miles de requests por segundo, saturando el servidor y dejando a usuarios legítimos sin poder autenticarse. |
 | **Vector de ataque** | Ausencia de rate limiting distribuido en el endpoint de login — un atacante puede generar requests ilimitados desde múltiples IPs |
 | **Impacto si tiene éxito** | El servicio de autenticación queda inaccesible, bloqueando el acceso de todos los usuarios legítimos a cualquier aplicación que dependa de esta plataforma |
-| **Mitigación** | Rate limiting distribuido con algoritmo Token Bucket — ya implementado como feature core del sistema. Bloqueo automático de IPs con comportamiento anómalo detectado por el motor de ML |
+| **Mitigación** | Rate limiting distribuido con algoritmo Token Bucket. Bloqueo automático de IPs con comportamiento anómalo detectado por el motor de ML |
 | **Severidad** | Alta |
 
 ---
@@ -171,6 +171,24 @@ Una plataforma de autenticación y autorización de nivel empresarial, construid
 | R-01 | Negación de acciones administrativas | Repudiation | Media |
 | I-01 | Exposición de datos sensibles en respuestas de error | Information Disclosure | Media |
 | D-01 | Authentication Endpoint Flooding | Denial of Service | Alta |
+
+---
+
+## Estado de las mitigaciones
+
+Las secciones anteriores describen el diseño. Esta tabla dice qué existe hoy en el código.
+
+| ID | Estado | Detalle |
+|---|---|---|
+| E-01 | Implementada | Firma RS256 y validación estricta en auth-service ([ADR-001](../adr/ADR-001-jwt-rs256.md)) |
+| E-02 | Pendiente | authz-service solo tiene la estructura base |
+| E-03 | Parcial | Rotación, detección de reuso y blacklist listas ([ADR-002](../adr/ADR-002-refresh-token-rotation.md), [ADR-003](../adr/ADR-003-access-token-blacklist.md)); falta el endpoint de logout |
+| S-01 | Parcial | El login exige un segundo factor; falta el rate limiting (TS-02.7) |
+| S-02 | Parcial | WebAuthn en desarrollo; falta CORS en el gateway |
+| T-01 | Pendiente | audit-log-service solo tiene la estructura base |
+| R-01 | Pendiente | Depende de audit-log-service y de publicar eventos en Kafka (TS-02.8) |
+| I-01 | Parcial | auth-service devuelve mensajes genéricos en los errores que controla; faltan los demás servicios |
+| D-01 | Pendiente | Rate limiting en el Sprint 3 (TS-02.7) |
 
 ---
 
