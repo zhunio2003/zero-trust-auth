@@ -1,49 +1,31 @@
-# Starlight Starter Kit: Basics
+# ZeroTrust Auth — Sitio web
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Sitio del proyecto en español e inglés, hecho con [Astro](https://docs.astro.build) y [Starlight](https://starlight.astro.build). Está en desarrollo: la portada y la documentación todavía son una base.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Rutas
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Ruta | Contenido | Archivos |
+|---|---|---|
+| `/` y `/es/` | Portada, con páginas propias | `src/pages/` |
+| `/docs/` y `/es/docs/` | Documentación, a cargo de Starlight | `src/content/docs/docs/` y `src/content/docs/es/docs/` |
 
-## 🚀 Project Structure
+El inglés es el idioma por defecto y no lleva prefijo en la URL.
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Comandos
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
+Se ejecutan desde esta carpeta, con [pnpm](https://pnpm.io):
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+| Comando | Qué hace |
+|---|---|
+| `pnpm install` | Instala las dependencias |
+| `pnpm dev` | Levanta el servidor de desarrollo en `localhost:4321` |
+| `pnpm check` | Revisa los tipos de los archivos `.astro` y TypeScript |
+| `pnpm build` | Genera el sitio en `dist/` |
+| `pnpm preview` | Sirve en local lo que generó `build` |
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+Usa pnpm y no npm: `pnpm-workspace.yaml` aplica reglas de seguridad que npm no lee. Por ejemplo, no instala versiones publicadas hace menos de 7 días.
 
-Static assets, like favicons, can be placed in the `public/` directory.
+## Cómo añadir contenido
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+- **Un texto de la portada:** agrégalo en los dos idiomas en `src/i18n/ui.ts`. Si falta uno, `pnpm check` da error.
+- **Una página de documentación:** crea el archivo en las dos carpetas de docs y añade su ruta al `sidebar` de `astro.config.mjs`.
