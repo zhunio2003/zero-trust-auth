@@ -111,6 +111,27 @@
 
 ---
 
+## Versiones en uso
+
+| Tecnología | Versión | Dónde se define |
+|---|---|---|
+| Java | 21 | `build.gradle` |
+| Spring Boot | 4.0.4 | `build.gradle` |
+| Checkstyle | 10.21.0 | `build.gradle` |
+| JJWT | 0.12.7 | `services/auth-service/build.gradle` |
+| Python | 3.12 | `.github/workflows/ci.yml` |
+| FastAPI | 0.115.12 | `services/ml-policy-engine/requirements.txt` |
+| scikit-learn | 1.6.1 | `services/ml-policy-engine/requirements.txt` |
+| Apache Kafka | 3.9.0 (KRaft) | `docker-compose.yml` |
+| PostgreSQL | 17 | `docker-compose.yml` |
+| MongoDB | 8 | `docker-compose.yml` |
+| Redis | 8 | `docker-compose.yml` |
+| Prometheus y Grafana | `latest` | `docker-compose.yml` |
+
+> Prometheus y Grafana usan `latest`, así que su versión puede cambiar entre una descarga y otra. Conviene fijarla.
+
+---
+
 ## Referencias
 
 - [Spring Security Docs](https://docs.spring.io/spring-security/reference/)
