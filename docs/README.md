@@ -1,0 +1,18 @@
+# Documentación — ZeroTrust Auth Platform
+
+| Quiero… | Documento |
+|---|---|
+| Saber qué es el proyecto y para quién | [Product Vision](product/PRODUCT_VISION_ZEROTRUST.md) |
+| Entender cómo encajan los servicios | [Arquitectura detallada](architecture/DETAILED_ARCHITECTURE.md) |
+| Ver los flujos en imágenes | [Diagramas](diagrams/README.md) |
+| Saber por qué se decidió algo | [ADR](adr/README.md) |
+| Llamar a la API de autenticación | [API de auth-service](api/AUTH_SERVICE_API.md) |
+| Consumir los eventos | [Eventos de autenticación](events/AUTH_EVENTS.md) |
+| Configurar el entorno | [Variables de entorno](configuration/ENVIRONMENT_VARIABLES.md) |
+| Conocer contenedores, redes y puertos | [Despliegue](architecture/DETAIL_DEPLOYMENT_DIAGRAM.md) e [infraestructura](../infra/README.md) |
+| Revisar amenazas y su estado | [Threat Model](security/THREAT-MODEL_STRIDE_ZEROTRUST.md) |
+| Ver las tecnologías y sus versiones | [Stack](stack/TECHNOLOGY_STACK_ZEROTRUST.md) |
+| Saber qué falta por hacer | [Product Backlog](product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md) |
+| Saber cuándo algo está terminado | [Definition of Done](product/DEFINITION_OF_DONE_ZEROTRUST.md) |
+| Seguir los sprints | [Sprint 1](sprint/sprint-1/SPRINT_REVIEW_SPRINT1.md) · [Sprint 2](sprint/sprint-2/SPRINT_PLANNING_SPRINT2.md) |
+| Contribuir | [CONTRIBUTING](../CONTRIBUTING.md) |

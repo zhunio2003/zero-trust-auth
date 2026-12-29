@@ -302,6 +302,7 @@ Solo `api-gateway` (:8080) y `frontend` (:80) están expuestos al host. Todos lo
 
 | Document | Description |
 |----------|-------------|
+| [Documentation index](docs/README.md) | Index of all the documentation |
 | [Product Vision Board](docs/product/PRODUCT_VISION_ZEROTRUST.md) | Project overview, user profiles and goals |
 | [Threat Model — STRIDE](docs/security/THREAT-MODEL_STRIDE_ZEROTRUST.md) | 9 threats identified and mitigated |
 | [Technology Stack](docs/stack/TECHNOLOGY_STACK_ZEROTRUST.md) | Stack decisions with justification |
