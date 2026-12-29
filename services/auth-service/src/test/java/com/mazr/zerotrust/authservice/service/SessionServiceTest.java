@@ -76,4 +76,9 @@ class SessionServiceTest {
 
     }
 
+    @Test
+    void refreshWithReuseTokenThrowsException() {
+
+    }
+
 }
