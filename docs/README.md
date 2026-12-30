@@ -19,3 +19,4 @@
 | Seguir los sprints | [Sprint 1](sprint/sprint-1/SPRINT_REVIEW_SPRINT1.md) · [Sprint 2](sprint/sprint-2/SPRINT_PLANNING_SPRINT2.md) |
 | Contribuir | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Entender el pipeline de CI | [Pipeline de CI](ci/CI_PIPELINE.md) |
+| Saber qué está probado y qué falta | [Tests de auth-service](testing/AUTH_SERVICE_TESTS.md) |
