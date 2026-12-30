@@ -18,3 +18,4 @@
 | Saber cuándo algo está terminado | [Definition of Done](product/DEFINITION_OF_DONE_ZEROTRUST.md) |
 | Seguir los sprints | [Sprint 1](sprint/sprint-1/SPRINT_REVIEW_SPRINT1.md) · [Sprint 2](sprint/sprint-2/SPRINT_PLANNING_SPRINT2.md) |
 | Contribuir | [CONTRIBUTING](../CONTRIBUTING.md) |
+| Entender el pipeline de CI | [Pipeline de CI](ci/CI_PIPELINE.md) |
