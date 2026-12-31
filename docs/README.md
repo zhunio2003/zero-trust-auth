@@ -19,7 +19,7 @@
 | Ver las tecnologías y sus versiones | [Stack](stack/TECHNOLOGY_STACK_ZEROTRUST.md) |
 | Saber qué falta por hacer | [Product Backlog](product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md) |
 | Saber cuándo algo está terminado | [Definition of Done](product/DEFINITION_OF_DONE_ZEROTRUST.md) |
-| Seguir los sprints | [Sprint 1](sprint/sprint-1/SPRINT_REVIEW_SPRINT1.md) · [Sprint 2](sprint/sprint-2/SPRINT_PLANNING_SPRINT2.md) |
+| Seguir los sprints | [Sprint 1](sprint/sprint-1/SPRINT_REVIEW_SPRINT1.md) · [Sprint 2](sprint/sprint-2/SPRINT_PLANNING_SPRINT2.md) ([estado](sprint/sprint-2/SPRINT_STATUS_SPRINT2.md)) |
 | Contribuir | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Entender el pipeline de CI | [Pipeline de CI](ci/CI_PIPELINE.md) |
 | Saber qué está probado y qué falta | [Tests de auth-service](testing/AUTH_SERVICE_TESTS.md) |
