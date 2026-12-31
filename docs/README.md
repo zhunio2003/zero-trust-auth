@@ -4,7 +4,7 @@
 |---|---|
 | Saber qué es el proyecto y para quién | [Product Vision](product/PRODUCT_VISION_ZEROTRUST.md) |
 | Entender cómo encajan los servicios | [Arquitectura detallada](architecture/DETAILED_ARCHITECTURE.md) |
-| Trabajar en un servicio concreto | [auth-service](../services/auth-service/README.md) · [ml-policy-engine](../services/ml-policy-engine/README.md) |
+| Trabajar en un servicio concreto | [auth-service](../services/auth-service/README.md) · [authz-service](../services/authz-service/README.md) · [ml-policy-engine](../services/ml-policy-engine/README.md) |
 | Ver los flujos en imágenes | [Diagramas](diagrams/README.md) |
 | Saber por qué se decidió algo | [ADR](adr/README.md) |
 | Llamar a la API de autenticación | [API de auth-service](api/AUTH_SERVICE_API.md) |
