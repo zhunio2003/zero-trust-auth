@@ -8,7 +8,7 @@ Configuración de los contenedores que define [`docker-compose.yml`](../docker-c
 | `db/postgres-authz/` | Esquema de políticas ABAC | Vacía |
 | `db/mongodb-audit/` | Colecciones de auditoría | Vacía |
 | `db/mongodb-ml/` | Colecciones de comportamiento | Vacía |
-| `prometheus/` | Servicios de los que se recogen métricas, cada 15 segundos | En uso |
+| `prometheus/` | Servicios de los que se leerán métricas, cada 15 segundos | Configurada; los servicios [aún no las publican](../docs/observability/OBSERVABILITY.md) |
 | `grafana/provisioning/` | Fuentes de datos y dashboards | Vacía |
 | `kafka/` | Configuración de Kafka, que hoy vive en `docker-compose.yml` | Vacía |
 
