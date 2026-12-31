@@ -14,6 +14,7 @@
 | Configurar el entorno | [Variables de entorno](configuration/ENVIRONMENT_VARIABLES.md) |
 | Conocer contenedores, redes y puertos | [Despliegue](architecture/DETAIL_DEPLOYMENT_DIAGRAM.md) e [infraestructura](../infra/README.md) |
 | Revisar amenazas y su estado | [Threat Model](security/THREAT-MODEL_STRIDE_ZEROTRUST.md) |
+| Saber qué lleva el access token y cómo se valida | [Access token](security/ACCESS_TOKEN.md) |
 | Ver las tecnologías y sus versiones | [Stack](stack/TECHNOLOGY_STACK_ZEROTRUST.md) |
 | Saber qué falta por hacer | [Product Backlog](product/backlog/PRODUCT_BACKLOG_ZEROTRUST.md) |
 | Saber cuándo algo está terminado | [Definition of Done](product/DEFINITION_OF_DONE_ZEROTRUST.md) |
