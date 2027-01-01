@@ -14,6 +14,7 @@
 | Conocer las tablas de usuarios y MFA | [Base de datos de autenticación](database/AUTHN_DATABASE.md) |
 | Saber qué se guarda en Redis | [Claves en Redis](database/REDIS_KEYS.md) |
 | Configurar el entorno | [Variables de entorno](configuration/ENVIRONMENT_VARIABLES.md) |
+| Ejecutar auth-service en mi máquina | [Guía local](guides/RUN_AUTH_SERVICE_LOCALLY.md) |
 | Ver el estado de las métricas | [Observabilidad](observability/OBSERVABILITY.md) |
 | Conocer contenedores, redes y puertos | [Despliegue](architecture/DETAIL_DEPLOYMENT_DIAGRAM.md) e [infraestructura](../infra/README.md) |
 | Revisar amenazas y su estado | [Threat Model](security/THREAT-MODEL_STRIDE_ZEROTRUST.md) |
