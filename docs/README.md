@@ -3,6 +3,7 @@
 | Quiero… | Documento |
 |---|---|
 | Saber qué es el proyecto y para quién | [Product Vision](product/PRODUCT_VISION_ZEROTRUST.md) |
+| Entender un término | [Glosario](GLOSSARY.md) |
 | Entender cómo encajan los servicios | [Arquitectura detallada](architecture/DETAILED_ARCHITECTURE.md) |
 | Trabajar en un servicio concreto | [auth-service](../services/auth-service/README.md) · [authz-service](../services/authz-service/README.md) · [audit-log-service](../services/audit-log-service/README.md) · [ml-policy-engine](../services/ml-policy-engine/README.md) |
 | Ver los flujos en imágenes | [Diagramas](diagrams/README.md) |
