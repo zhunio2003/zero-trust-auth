@@ -9,6 +9,7 @@
 | Ver los flujos en imágenes | [Diagramas](diagrams/README.md) |
 | Saber por qué se decidió algo | [ADR](adr/README.md) |
 | Llamar a la API de autenticación | [API de auth-service](api/AUTH_SERVICE_API.md) |
+| Conocer las rutas del gateway | [API Gateway](api/API_GATEWAY.md) |
 | Consumir los eventos | [Eventos de autenticación](events/AUTH_EVENTS.md) |
 | Conocer las tablas de usuarios y MFA | [Base de datos de autenticación](database/AUTHN_DATABASE.md) |
 | Saber qué se guarda en Redis | [Claves en Redis](database/REDIS_KEYS.md) |
