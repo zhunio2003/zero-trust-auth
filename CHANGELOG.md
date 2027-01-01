@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `POST /api/auth/refresh` with refresh token rotation, reuse detection and family revocation
 - Unit tests for the JWT, TOTP, WebAuthn, refresh token and session services
 - Architecture Decision Records ADR-001 to ADR-004 in `docs/adr/`
+- Reference docs for the auth-service API, the gateway routes, the access token, the authentication events, the PostgreSQL tables, the Redis keys and the environment variables
+- Guides to run auth-service locally and to solve common problems, plus a glossary
+- READMEs for auth-service, authz-service, audit-log-service, ml-policy-engine, the infrastructure and the website
+- Status docs for Sprint 2, the auth-service tests, the CI pipeline and observability, and an index in `docs/README.md`
 
 ### Changed
 - Request/response DTOs in auth-service converted to Java records
@@ -31,6 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Token issuing after WebAuthn authentication
 - Logout endpoint (US-02.6)
 - Kafka event publishing, currently a mock publisher (TS-02.8)
+
+### Known Issues
+- `POST /api/auth/refresh` returns 401 when the request also carries an expired access token
+- Unknown routes in auth-service return 401 instead of 404
+- The gateway returns 500 when the target service cannot be reached
+- `docker compose up` cannot build the services that have no Dockerfile yet
 
 ---
 
